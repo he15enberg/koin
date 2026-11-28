@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "koin-engine"
+version = "0.1.0"
+description = "Koin SMS engine: Indian bank SMS -> structured transactions, bills and balances"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []                 # standard library only
+
+[project.optional-dependencies]
+xlsx = ["openpyxl>=3.1"]          # only for reading Bankbox .xlsx exports
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+koin = "koin.__main__:main"
+
+[tool.setuptools]
+packages = ["koin"]
+
+[tool.setuptools.package-data]
+koin = ["keywords.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# PRIVATE DATA: never commit. Real bank SMS, labelled data, engine output, screenshots.
+# Only data/README.md is tracked. Run `python tools/leak_scan.py` before every commit.
+# ---------------------------------------------------------------------------
+data/*
+!data/README.md
+*.xlsx
+*.xls
+Bankbox_*
+engine_out/
+ground_truth/
+!tools/ground_truth/
+sms_ground_truth.*
+private_terms.txt
+
+# Third-party clones and downloaded datasets (fetch with tools/download_datasets.py)
+external/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Editors, OS, local tooling
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json

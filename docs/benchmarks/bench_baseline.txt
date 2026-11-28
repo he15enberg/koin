@@ -1,0 +1,7 @@
+external real-format       n=  108 recall  93.3%  FP   3.0%  amt 100.0%  dir 100.0%  acct  98.2%  ref  97.1%  bal  85.7%  merch  71.2%
+tiny-aya en                n=  809 recall  73.4%  FP   0.6%  amt  99.4%  dir  99.7%  acct  99.1%  ref  81.6%  bal 100.0%  merch  65.5%
+tiny-aya hinglish          n=  727 recall  19.3%  FP   7.8%  amt  97.8%  dir 100.0%  acct  97.8%  ref  72.0%  bal 100.0%  merch   9.5%
+tiny-aya hi                n=  828 recall   0.0%  FP   0.0%  amt   n/a  dir   n/a  acct   n/a  ref   n/a  bal   n/a  merch   n/a
+finndot v4 India top-10    n=14852 recall  61.8%  FP   0.0%  amt 100.0%  dir 100.0%  acct 100.0%  ref   n/a  bal 100.0%  merch  67.8%
+finndot v4 India other     n=  717 recall 100.0%  FP   0.0%  amt 100.0%  dir 100.0%  acct  71.1%  ref   n/a  bal 100.0%  merch  99.7%
+finndot v4 foreign         n= 1148 recall   0.4%  FP   0.0%  amt 100.0%  dir 100.0%  acct 100.0%  ref   n/a  bal   0.0%  merch   0.0%
