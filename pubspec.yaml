@@ -29,6 +29,8 @@ dependencies:
   dashed_circular_progress_bar: ^0.0.6
   flutter_background_service: ^5.1.0
   easy_sms_receiver: ^0.0.2
+  koin_engine:
+    path: packages/koin_engine
   fl_chart: ^1.0.0
 
 dev_dependencies:

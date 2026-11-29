@@ -1,0 +1,235 @@
+{"in": {"merchant": "BUNDL TECHNOLOGIES PVT LTD", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "swiggyupi@axb"}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": "M/S.TEST VENTURES PRIVATE LIMITE", "vpa": null}, "out": {"payee": "Test Ventures", "payee_type": "merchant"}}
+{"in": {"merchant": "MR RAMESH KUMAR", "vpa": null}, "out": {"payee": "Ramesh Kumar", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "9876543210@ybl"}, "out": {"payee": "UPI •3210", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "paytmqr28100505@paytm"}, "out": {"payee": "Paytm QR merchant", "payee_type": "merchant"}}
+{"in": {"merchant": "SRI LAKSHMI BAKERY", "vpa": null}, "out": {"payee": "Sri Lakshmi Bakery", "payee_type": "merchant"}}
+{"in": {"merchant": "XYZ CORPORATION", "vpa": null}, "out": {"payee": "XYZ Corporation", "payee_type": "merchant"}}
+{"in": {"merchant": "ANNAI FRESH", "vpa": null}, "out": {"payee": "Annai Fresh", "payee_type": "merchant"}}
+{"in": {"merchant": "ramesh.kumar.c", "vpa": null}, "out": {"payee": "ramesh.kumar.c", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "ramesh.k-2@okaxis"}, "out": {"payee": "ramesh.k@okaxis", "payee_type": "person"}}
+{"in": {"merchant": "Deposit of Cash at S1AB000000123 C", "vpa": null}, "out": {"payee": "Cash deposit", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": null}, "out": {"payee": null, "payee_type": "unknown"}}
+{"in": {"merchant": "SWIGGY LIMITED", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": "TEST CAFE", "vpa": null}, "out": {"payee": "Test Cafe", "payee_type": "merchant"}}
+{"in": {"merchant": "HDFC ATM", "vpa": null}, "out": {"payee": "Hdfc ATM", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "shop@pty"}, "out": {"payee": "shop@pty", "payee_type": "merchant"}}
+{"in": {"merchant": "TEST USER", "vpa": null}, "out": {"payee": "Test User", "payee_type": "person"}}
+{"in": {"merchant": "TEST USER", "vpa": "testuser@okhdfcbank"}, "out": {"payee": "Test User", "payee_type": "person"}}
+{"in": {"merchant": "TEST PARK CITY L", "vpa": null}, "out": {"payee": "Test Park City L", "payee_type": "person"}}
+{"in": {"merchant": "TEST CORP PRIVATE LIMITED", "vpa": null}, "out": {"payee": "Test Corp", "payee_type": "merchant"}}
+{"in": {"merchant": "STEAM SERVICE CENTRE", "vpa": null}, "out": {"payee": "Steam Service Centre", "payee_type": "merchant"}}
+{"in": {"merchant": "S Demo Agencies", "vpa": null}, "out": {"payee": "S Demo Agencies", "payee_type": "merchant"}}
+{"in": {"merchant": "TEST ATM CITY L", "vpa": null}, "out": {"payee": "Test ATM City L", "payee_type": "merchant"}}
+{"in": {"merchant": "SWIGGY", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": "TEST SHOP", "vpa": null}, "out": {"payee": "Test Shop", "payee_type": "merchant"}}
+{"in": {"merchant": "SHOP", "vpa": null}, "out": {"payee": "Shop", "payee_type": "merchant"}}
+{"in": {"merchant": "TEST STORE", "vpa": null}, "out": {"payee": "Test Store", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "shop@okaxis"}, "out": {"payee": "shop@okaxis", "payee_type": "merchant"}}
+{"in": {"merchant": "BUNDL TECHNOLOGIES", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": "ROHIT DAS", "vpa": null}, "out": {"payee": "Rohit DAS", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "meera@okaxis"}, "out": {"payee": "meera@okaxis", "payee_type": "person"}}
+{"in": {"merchant": "ANJALI MISHRA", "vpa": null}, "out": {"payee": "Anjali Mishra", "payee_type": "person"}}
+{"in": {"merchant": "BOOKMYSHOW", "vpa": null}, "out": {"payee": "BookMyShow", "payee_type": "merchant"}}
+{"in": {"merchant": "AMAZON", "vpa": null}, "out": {"payee": "Amazon", "payee_type": "merchant"}}
+{"in": {"merchant": "JIO FIBER", "vpa": null}, "out": {"payee": "Jio", "payee_type": "merchant"}}
+{"in": {"merchant": "ARJUN NAIR", "vpa": null}, "out": {"payee": "Arjun Nair", "payee_type": "person"}}
+{"in": {"merchant": "NETFLIX COM", "vpa": null}, "out": {"payee": "Netflix", "payee_type": "merchant"}}
+{"in": {"merchant": "Transfer of Rs", "vpa": null}, "out": {"payee": "Transfer Of Rs", "payee_type": "person"}}
+{"in": {"merchant": "HDFC Bank SmartWealth", "vpa": null}, "out": {"payee": "Hdfc Bank SmartWealth", "payee_type": "merchant"}}
+{"in": {"merchant": "IRCTC has been reversed", "vpa": null}, "out": {"payee": "IRCTC", "payee_type": "merchant"}}
+{"in": {"merchant": "acc", "vpa": null}, "out": {"payee": "Acc", "payee_type": "person"}}
+{"in": {"merchant": "BLUEWAVE SERVICES", "vpa": null}, "out": {"payee": "Bluewave Services", "payee_type": "merchant"}}
+{"in": {"merchant": "AAHARA CAFE", "vpa": null}, "out": {"payee": "Aahara Cafe", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "payee1@okexbank"}, "out": {"payee": "payee1@okexbank", "payee_type": "person"}}
+{"in": {"merchant": "BLUE LEAF STORES", "vpa": null}, "out": {"payee": "Blue Leaf Stores", "payee_type": "merchant"}}
+{"in": {"merchant": "CHANDRA TRADERS", "vpa": null}, "out": {"payee": "Chandra Traders", "payee_type": "merchant"}}
+{"in": {"merchant": "GREEN CART", "vpa": null}, "out": {"payee": "Green Cart", "payee_type": "person"}}
+{"in": {"merchant": "ATM", "vpa": null}, "out": {"payee": "ATM", "payee_type": "merchant"}}
+{"in": {"merchant": "DAILY FRESH MART", "vpa": null}, "out": {"payee": "Daily Fresh Mart", "payee_type": "merchant"}}
+{"in": {"merchant": "LOTUS PHARMACY", "vpa": null}, "out": {"payee": "Lotus Pharmacy", "payee_type": "merchant"}}
+{"in": {"merchant": "KIRAN ELECTRICALS", "vpa": null}, "out": {"payee": "Kiran Electricals", "payee_type": "merchant"}}
+{"in": {"merchant": "INDIGO SALON", "vpa": null}, "out": {"payee": "IndiGo", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "payee1@okhdfcbank"}, "out": {"payee": "payee1@okhdfcbank", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "payee2@axl"}, "out": {"payee": "payee2@axl", "payee_type": "person"}}
+{"in": {"merchant": "EXAMPLE ATM NAGAR", "vpa": null}, "out": {"payee": "Example ATM Nagar", "payee_type": "merchant"}}
+{"in": {"merchant": "EXAMPLEAMC", "vpa": null}, "out": {"payee": "Exampleamc", "payee_type": "person"}}
+{"in": {"merchant": "NEFT Cr-EXBK0001234-EXAMPLE PAYROLL SERVICES-Account Holder-EXBK0000000000001", "vpa": null}, "out": {"payee": "Neft Cr-EXBK0001234-EXAMPLE Payroll SERVICES-Account Holder-EXBK0000000000001", "payee_type": "merchant"}}
+{"in": {"merchant": "EXAMPLE STORE E", "vpa": null}, "out": {"payee": "Example Store E", "payee_type": "merchant"}}
+{"in": {"merchant": "ICICI Bank Card XX1005", "vpa": null}, "out": {"payee": "Icici Bank Card Xx1005", "payee_type": "merchant"}}
+{"in": {"merchant": "EXAMPLE SAAS", "vpa": null}, "out": {"payee": "Example Saas", "payee_type": "person"}}
+{"in": {"merchant": "FITNESS STUDIO", "vpa": null}, "out": {"payee": "Fitness Studio", "payee_type": "merchant"}}
+{"in": {"merchant": "EXAMPLE HOSIERY", "vpa": null}, "out": {"payee": "Example Hosiery", "payee_type": "person"}}
+{"in": {"merchant": "HILLSIDE DINER", "vpa": null}, "out": {"payee": "Hillside Diner", "payee_type": "person"}}
+{"in": {"merchant": "Cash by SELF", "vpa": null}, "out": {"payee": "Cash By Self", "payee_type": "person"}}
+{"in": {"merchant": "Mr M ARAVIND RAJ", "vpa": null}, "out": {"payee": "M Aravind RAJ", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "jiomobility@hdfcbank"}, "out": {"payee": "jiomobility@hdfcbank", "payee_type": "person"}}
+{"in": {"merchant": "Mr K SURESH KUMAR", "vpa": null}, "out": {"payee": "K Suresh Kumar", "payee_type": "person"}}
+{"in": {"merchant": "SARAVANA STORES", "vpa": null}, "out": {"payee": "Saravana Stores", "payee_type": "merchant"}}
+{"in": {"merchant": "PRIYA S", "vpa": null}, "out": {"payee": "Priya S", "payee_type": "person"}}
+{"in": {"merchant": "Swiggy", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "ramesh.k@okaxis"}, "out": {"payee": "ramesh.k@okaxis", "payee_type": "person"}}
+{"in": {"merchant": "SHELL PETROL PUMP", "vpa": null}, "out": {"payee": "Shell", "payee_type": "merchant"}}
+{"in": {"merchant": "NEFT-ACME TECH PVT LTD-SALARY NOV", "vpa": null}, "out": {"payee": "Neft-Acme Tech PVT Ltd-Salary NOV", "payee_type": "merchant"}}
+{"in": {"merchant": "SBI ATM S1CN000123", "vpa": null}, "out": {"payee": "SBI ATM S1cn000123", "payee_type": "merchant"}}
+{"in": {"merchant": "ZOMATO", "vpa": null}, "out": {"payee": "Zomato", "payee_type": "merchant"}}
+{"in": {"merchant": "ACME CORP", "vpa": null}, "out": {"payee": "Acme Corp", "payee_type": "person"}}
+{"in": {"merchant": "Sri Kauvery Medical", "vpa": null}, "out": {"payee": "Sri Kauvery Medical", "payee_type": "merchant"}}
+{"in": {"merchant": "KUMAR GENERAL STORE", "vpa": null}, "out": {"payee": "Kumar General Store", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "amit.k@okicici"}, "out": {"payee": "amit.k@okicici", "payee_type": "person"}}
+{"in": {"merchant": "AMAZON PAY INDIA", "vpa": null}, "out": {"payee": "Amazon Pay", "payee_type": "merchant"}}
+{"in": {"merchant": "ACME PAYROLL", "vpa": null}, "out": {"payee": "Acme Payroll", "payee_type": "person"}}
+{"in": {"merchant": "BIGBASKET", "vpa": null}, "out": {"payee": "BigBasket", "payee_type": "merchant"}}
+{"in": {"merchant": "MEENA R K", "vpa": null}, "out": {"payee": "Meena R K", "payee_type": "person"}}
+{"in": {"merchant": "Rs640", "vpa": null}, "out": {"payee": "Rs640", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "debited@SBI"}, "out": {"payee": "debited@sbi", "payee_type": "person"}}
+{"in": {"merchant": "SUNIL MEHTA", "vpa": null}, "out": {"payee": "Sunil Mehta", "payee_type": "person"}}
+{"in": {"merchant": "transfer of Rs", "vpa": null}, "out": {"payee": "Transfer Of Rs", "payee_type": "person"}}
+{"in": {"merchant": "transfer", "vpa": null}, "out": {"payee": "Transfer", "payee_type": "person"}}
+{"in": {"merchant": "SWIGGY INSTAMART", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": "CITY CLINICS AND HOSPITALS", "vpa": null}, "out": {"payee": "City Clinics And Hospitals", "payee_type": "merchant"}}
+{"in": {"merchant": "HP PETROL PUMP", "vpa": null}, "out": {"payee": "HP Petrol Pump", "payee_type": "merchant"}}
+{"in": {"merchant": "TASMAC SHOP NO", "vpa": null}, "out": {"payee": "TASMAC", "payee_type": "merchant"}}
+{"in": {"merchant": "ABHIBUS", "vpa": null}, "out": {"payee": "AbhiBus", "payee_type": "merchant"}}
+{"in": {"merchant": "ZUDIO CITY CENTRE MALL", "vpa": null}, "out": {"payee": "Zudio", "payee_type": "merchant"}}
+{"in": {"merchant": "NETFLIX", "vpa": null}, "out": {"payee": "Netflix", "payee_type": "merchant"}}
+{"in": {"merchant": "AMAZON PRIME", "vpa": null}, "out": {"payee": "Amazon", "payee_type": "merchant"}}
+{"in": {"merchant": "TNEB", "vpa": null}, "out": {"payee": "TNEB", "payee_type": "merchant"}}
+{"in": {"merchant": "BAJAJ FINANCE", "vpa": null}, "out": {"payee": "Bajaj Finance", "payee_type": "merchant"}}
+{"in": {"merchant": "ZERODHA BROKING", "vpa": null}, "out": {"payee": "Zerodha", "payee_type": "merchant"}}
+{"in": {"merchant": "RAMESH KUMAR", "vpa": null}, "out": {"payee": "Ramesh Kumar", "payee_type": "person"}}
+{"in": {"merchant": "loan disbursal", "vpa": null}, "out": {"payee": "Loan Disbursal", "payee_type": "person"}}
+{"in": {"merchant": "RAZORPAY SETTLEMENT", "vpa": null}, "out": {"payee": "Razorpay", "payee_type": "merchant"}}
+{"in": {"merchant": "MF REDEMPTION", "vpa": null}, "out": {"payee": "MF Redemption", "payee_type": "merchant"}}
+{"in": {"merchant": "cash deposit at CDM", "vpa": null}, "out": {"payee": "Cash deposit", "payee_type": "merchant"}}
+{"in": {"merchant": "expense reimbursement", "vpa": null}, "out": {"payee": "Expense Reimbursement", "payee_type": "person"}}
+{"in": {"merchant": "ramesh", "vpa": "ramesh.k@okaxis"}, "out": {"payee": "Ramesh", "payee_type": "person"}}
+{"in": {"merchant": "TEST NAME", "vpa": null}, "out": {"payee": "Test Name", "payee_type": "person"}}
+{"in": {"merchant": "AMAZON has been", "vpa": null}, "out": {"payee": "Amazon", "payee_type": "merchant"}}
+{"in": {"merchant": "DOTPE PRIVATE LIMITED", "vpa": null}, "out": {"payee": "Dotpe", "payee_type": "merchant"}}
+{"in": {"merchant": "EDWIN JOSEPH", "vpa": null}, "out": {"payee": "Edwin Joseph", "payee_type": "person"}}
+{"in": {"merchant": "BSES RAJDHANI POWER LTD", "vpa": null}, "out": {"payee": "Bses Rajdhani Power", "payee_type": "merchant"}}
+{"in": {"merchant": "ECS return charges", "vpa": null}, "out": {"payee": "ECS Return Charges", "payee_type": "merchant"}}
+{"in": {"merchant": "Cashback Reversal", "vpa": null}, "out": {"payee": "Cashback Reversal", "payee_type": "merchant"}}
+{"in": {"merchant": "SWIGGY FOOD", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": "ZEPTO MARKETPLA", "vpa": null}, "out": {"payee": "Zepto", "payee_type": "merchant"}}
+{"in": {"merchant": "SUPREMEGOURMET", "vpa": null}, "out": {"payee": "Supremegourmet", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "paytmqr2880XXXX@paytm"}, "out": {"payee": "Paytm QR merchant", "payee_type": "merchant"}}
+{"in": {"merchant": "john", "vpa": "john.doe@oksbi"}, "out": {"payee": "John", "payee_type": "person"}}
+{"in": {"merchant": "PAYTM. Total Avail.bal INR 5", "vpa": null}, "out": {"payee": "Paytm", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "xxxx.yyyy@icici"}, "out": {"payee": "xxxx.yyyy@icici", "payee_type": "person"}}
+{"in": {"merchant": "xxxx", "vpa": "xxxx.yyyy@ybl"}, "out": {"payee": "Xxxx", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "sampleshop@o"}, "out": {"payee": "sampleshop@o", "payee_type": "person"}}
+{"in": {"merchant": "C N S FUEL PORT", "vpa": null}, "out": {"payee": "C N S Fuel Port", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "someone@axisbank"}, "out": {"payee": "someone@axisbank", "payee_type": "person"}}
+{"in": {"merchant": "JetBrains AI", "vpa": null}, "out": {"payee": "JetBrains AI", "payee_type": "person"}}
+{"in": {"merchant": "BLINKIT -- INR 349.00 Dr. A", "vpa": null}, "out": {"payee": "Blinkit", "payee_type": "merchant"}}
+{"in": {"merchant": "SUNRISE SOFTWARE LLP", "vpa": null}, "out": {"payee": "Sunrise Software", "payee_type": "merchant"}}
+{"in": {"merchant": "GANGA TEXTILES", "vpa": null}, "out": {"payee": "Ganga Textiles", "payee_type": "merchant"}}
+{"in": {"merchant": "CROMA", "vpa": null}, "out": {"payee": "Croma", "payee_type": "merchant"}}
+{"in": {"merchant": "BOOKING HOTEL AMSTERDAM", "vpa": null}, "out": {"payee": "Booking Hotel Amsterdam", "payee_type": "merchant"}}
+{"in": {"merchant": "ATM MG ROAD", "vpa": null}, "out": {"payee": "ATM MG Road", "payee_type": "merchant"}}
+{"in": {"merchant": "HOME LOAN EMI", "vpa": null}, "out": {"payee": "Home Loan EMI", "payee_type": "merchant"}}
+{"in": {"merchant": "chaiwala", "vpa": "chaiwala.raju7@neemupi"}, "out": {"payee": "Chaiwala", "payee_type": "merchant"}}
+{"in": {"merchant": "BLINKIT", "vpa": null}, "out": {"payee": "Blinkit", "payee_type": "merchant"}}
+{"in": {"merchant": "EMI", "vpa": null}, "out": {"payee": "EMI", "payee_type": "merchant"}}
+{"in": {"merchant": "AIRTEL POSTPAID", "vpa": null}, "out": {"payee": "Airtel", "payee_type": "merchant"}}
+{"in": {"merchant": "TATA PLAY", "vpa": null}, "out": {"payee": "Tata Play", "payee_type": "merchant"}}
+{"in": {"merchant": "ACME TECHNOLOGIES", "vpa": null}, "out": {"payee": "Acme Technologies", "payee_type": "merchant"}}
+{"in": {"merchant": "metro cash carry", "vpa": null}, "out": {"payee": "Metro Cash Carry", "payee_type": "merchant"}}
+{"in": {"merchant": "SHARMA GENERAL STORE", "vpa": null}, "out": {"payee": "Sharma General Store", "payee_type": "merchant"}}
+{"in": {"merchant": "ZEPTO", "vpa": null}, "out": {"payee": "Zepto", "payee_type": "merchant"}}
+{"in": {"merchant": "DMART", "vpa": null}, "out": {"payee": "DMart", "payee_type": "merchant"}}
+{"in": {"merchant": "PRIYA SHARMA", "vpa": null}, "out": {"payee": "Priya Sharma", "payee_type": "person"}}
+{"in": {"merchant": "anjali mishra", "vpa": null}, "out": {"payee": "Anjali Mishra", "payee_type": "person"}}
+{"in": {"merchant": "MYNTRA", "vpa": null}, "out": {"payee": "Myntra", "payee_type": "merchant"}}
+{"in": {"merchant": "VIKRAM JOSHI", "vpa": null}, "out": {"payee": "Vikram Joshi", "payee_type": "person"}}
+{"in": {"merchant": "vikram", "vpa": "vikram.j18@banyan"}, "out": {"payee": "Vikram", "payee_type": "person"}}
+{"in": {"merchant": "meera", "vpa": "meera.i88@saffron"}, "out": {"payee": "Meera", "payee_type": "person"}}
+{"in": {"merchant": "SPOTIFY", "vpa": null}, "out": {"payee": "Spotify", "payee_type": "merchant"}}
+{"in": {"merchant": "ganga textiles", "vpa": null}, "out": {"payee": "Ganga Textiles", "payee_type": "merchant"}}
+{"in": {"merchant": "atm", "vpa": null}, "out": {"payee": "Atm", "payee_type": "merchant"}}
+{"in": {"merchant": "OLA", "vpa": null}, "out": {"payee": "OLA", "payee_type": "merchant"}}
+{"in": {"merchant": "CAFE COFFEE CORNER", "vpa": null}, "out": {"payee": "Cafe Coffee Corner", "payee_type": "merchant"}}
+{"in": {"merchant": "IRCTC", "vpa": null}, "out": {"payee": "IRCTC", "payee_type": "merchant"}}
+{"in": {"merchant": "dmart", "vpa": null}, "out": {"payee": "DMart", "payee_type": "merchant"}}
+{"in": {"merchant": "NORTHSTAR LOGISTICS", "vpa": null}, "out": {"payee": "Northstar Logistics", "payee_type": "person"}}
+{"in": {"merchant": "UBER", "vpa": null}, "out": {"payee": "Uber", "payee_type": "merchant"}}
+{"in": {"merchant": "NYKAA", "vpa": null}, "out": {"payee": "Nykaa", "payee_type": "merchant"}}
+{"in": {"merchant": "DECATHLON", "vpa": null}, "out": {"payee": "Decathlon", "payee_type": "merchant"}}
+{"in": {"merchant": "RELIANCE FRESH", "vpa": null}, "out": {"payee": "Reliance Fresh", "payee_type": "merchant"}}
+{"in": {"merchant": "METRO CASH CARRY", "vpa": null}, "out": {"payee": "Metro Cash Carry", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "kavya.r9@peacockpay"}, "out": {"payee": "kavya.r9@peacockpay", "payee_type": "person"}}
+{"in": {"merchant": "FATIMA SHAIKH", "vpa": null}, "out": {"payee": "Fatima Shaikh", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "kavya.r54@saffron"}, "out": {"payee": "kavya.r54@saffron", "payee_type": "person"}}
+{"in": {"merchant": "VEDA HOSPITALS", "vpa": null}, "out": {"payee": "Veda Hospitals", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "vikram.j87@peacockpay"}, "out": {"payee": "vikram.j87@peacockpay", "payee_type": "person"}}
+{"in": {"merchant": "FLIPKART", "vpa": null}, "out": {"payee": "Flipkart", "payee_type": "merchant"}}
+{"in": {"merchant": null, "vpa": "rohit.d96@kestrel"}, "out": {"payee": "rohit.d96@kestrel", "payee_type": "person"}}
+{"in": {"merchant": "GURPREET SINGH", "vpa": null}, "out": {"payee": "Gurpreet Singh", "payee_type": "person"}}
+{"in": {"merchant": "SUNITA DEVI", "vpa": null}, "out": {"payee": "Sunita Devi", "payee_type": "person"}}
+{"in": {"merchant": null, "vpa": "priya.s48@saffron"}, "out": {"payee": "priya.s48@saffron", "payee_type": "person"}}
+{"in": {"merchant": "APOLLO PHARMACY", "vpa": null}, "out": {"payee": "Apollo Pharmacy", "payee_type": "merchant"}}
+{"in": {"merchant": "POOJA PATEL", "vpa": null}, "out": {"payee": "Pooja Patel", "payee_type": "person"}}
+{"in": {"merchant": "arjun", "vpa": "arjun.n9@saffron"}, "out": {"payee": "Arjun", "payee_type": "person"}}
+{"in": {"merchant": "suresh", "vpa": "suresh.y77@saffron"}, "out": {"payee": "Suresh", "payee_type": "person"}}
+{"in": {"merchant": "ramesh kumar", "vpa": null}, "out": {"payee": "Ramesh Kumar", "payee_type": "person"}}
+{"in": {"merchant": "KAVYA REDDY", "vpa": null}, "out": {"payee": "Kavya Reddy", "payee_type": "person"}}
+{"in": {"merchant": "kavya reddy", "vpa": null}, "out": {"payee": "Kavya Reddy", "payee_type": "person"}}
+{"in": {"merchant": "arjun", "vpa": "arjun.n68@saffron"}, "out": {"payee": "Arjun", "payee_type": "person"}}
+{"in": {"merchant": "ANIL VERMA", "vpa": null}, "out": {"payee": "Anil Verma", "payee_type": "person"}}
+{"in": {"merchant": "ramesh", "vpa": "ramesh.k20@neemupi"}, "out": {"payee": "Ramesh", "payee_type": "person"}}
+{"in": {"merchant": "imran", "vpa": "imran.k27@peacockpay"}, "out": {"payee": "Imran", "payee_type": "person"}}
+{"in": {"merchant": "bookmyshow", "vpa": null}, "out": {"payee": "BookMyShow", "payee_type": "merchant"}}
+{"in": {"merchant": "suresh", "vpa": "suresh.y95@peacockpay"}, "out": {"payee": "Suresh", "payee_type": "person"}}
+{"in": {"merchant": "ROHIT", "vpa": "ROHIT.D33@KESTREL"}, "out": {"payee": "Rohit", "payee_type": "person"}}
+{"in": {"merchant": "SIP MUTUAL FUND", "vpa": null}, "out": {"payee": "SIP Mutual Fund", "payee_type": "merchant"}}
+{"in": {"merchant": "fatima", "vpa": "fatima.s60@monsoon"}, "out": {"payee": "Fatima", "payee_type": "person"}}
+{"in": {"merchant": "MEERA IYER", "vpa": null}, "out": {"payee": "Meera Iyer", "payee_type": "person"}}
+{"in": {"merchant": "POOJA", "vpa": "POOJA.P19@KESTREL"}, "out": {"payee": "Pooja", "payee_type": "person"}}
+{"in": {"merchant": "gurpreet", "vpa": "gurpreet.s81@peacockpay"}, "out": {"payee": "Gurpreet", "payee_type": "person"}}
+{"in": {"merchant": "emi", "vpa": null}, "out": {"payee": "Emi", "payee_type": "merchant"}}
+{"in": {"merchant": "priya", "vpa": "priya.s39@banyan"}, "out": {"payee": "Priya", "payee_type": "person"}}
+{"in": {"merchant": "SURESH YADAV", "vpa": null}, "out": {"payee": "Suresh Yadav", "payee_type": "person"}}
+{"in": {"merchant": "YOUTUBE PREMIUM", "vpa": null}, "out": {"payee": "YouTube", "payee_type": "merchant"}}
+{"in": {"merchant": "cafe coffee corner", "vpa": null}, "out": {"payee": "Cafe Coffee Corner", "payee_type": "merchant"}}
+{"in": {"merchant": "myntra", "vpa": null}, "out": {"payee": "Myntra", "payee_type": "merchant"}}
+{"in": {"merchant": "pooja", "vpa": "pooja.p10@neemupi"}, "out": {"payee": "Pooja", "payee_type": "person"}}
+{"in": {"merchant": "sunita", "vpa": "sunita.d53@monsoon"}, "out": {"payee": "Sunita", "payee_type": "person"}}
+{"in": {"merchant": "imran", "vpa": "imran.k83@kestrel"}, "out": {"payee": "Imran", "payee_type": "person"}}
+{"in": {"merchant": "fatima", "vpa": "fatima.s86@saffron"}, "out": {"payee": "Fatima", "payee_type": "person"}}
+{"in": {"merchant": "gurpreet singh", "vpa": null}, "out": {"payee": "Gurpreet Singh", "payee_type": "person"}}
+{"in": {"merchant": "imran", "vpa": "imran.k70@kestrel"}, "out": {"payee": "Imran", "payee_type": "person"}}
+{"in": {"merchant": "GUPTA SWEETS", "vpa": null}, "out": {"payee": "Gupta Sweets", "payee_type": "merchant"}}
+{"in": {"merchant": "suresh yadav", "vpa": null}, "out": {"payee": "Suresh Yadav", "payee_type": "person"}}
+{"in": {"merchant": "IMRAN KHAN", "vpa": null}, "out": {"payee": "Imran Khan", "payee_type": "person"}}
+{"in": {"merchant": "fatima shaikh", "vpa": null}, "out": {"payee": "Fatima Shaikh", "payee_type": "person"}}
+{"in": {"merchant": "ramesh", "vpa": "ramesh.k51@monsoon"}, "out": {"payee": "Ramesh", "payee_type": "person"}}
+{"in": {"merchant": "imran", "vpa": "imran.k41@kestrel"}, "out": {"payee": "Imran", "payee_type": "person"}}
+{"in": {"merchant": "gupta sweets", "vpa": null}, "out": {"payee": "Gupta Sweets", "payee_type": "merchant"}}
+{"in": {"merchant": "arjun", "vpa": "arjun.n4@neemupi"}, "out": {"payee": "Arjun", "payee_type": "person"}}
+{"in": {"merchant": "uber", "vpa": null}, "out": {"payee": "Uber", "payee_type": "merchant"}}
+{"in": {"merchant": "meera iyer", "vpa": null}, "out": {"payee": "Meera Iyer", "payee_type": "person"}}
+{"in": {"merchant": "SWIGGY successful", "vpa": null}, "out": {"payee": "Swiggy", "payee_type": "merchant"}}
+{"in": {"merchant": "RAPIDO", "vpa": null}, "out": {"payee": "Rapido", "payee_type": "merchant"}}
+{"in": {"merchant": "MAKEMYTRIP", "vpa": null}, "out": {"payee": "MakeMyTrip", "payee_type": "merchant"}}
+{"in": {"merchant": "HOTSTAR", "vpa": null}, "out": {"payee": "JioHotstar", "payee_type": "merchant"}}
+{"in": {"merchant": "YOUTUBE", "vpa": null}, "out": {"payee": "YouTube", "payee_type": "merchant"}}
+{"in": {"merchant": "BPCL", "vpa": null}, "out": {"payee": "BPCL", "payee_type": "merchant"}}
+{"in": {"merchant": "HPCL", "vpa": null}, "out": {"payee": "HPCL", "payee_type": "merchant"}}
+{"in": {"merchant": "ACTFIBER", "vpa": null}, "out": {"payee": "Actfiber", "payee_type": "person"}}
+{"in": {"merchant": "JIOFIBER", "vpa": null}, "out": {"payee": "Jiofiber", "payee_type": "merchant"}}
+{"in": {"merchant": "HDFCMF", "vpa": null}, "out": {"payee": "Hdfcmf", "payee_type": "person"}}
+{"in": {"merchant": "GROWW", "vpa": null}, "out": {"payee": "Groww", "payee_type": "merchant"}}
+{"in": {"merchant": "APOLLO", "vpa": null}, "out": {"payee": "Apollo", "payee_type": "merchant"}}
+{"in": {"merchant": "ATM DMART", "vpa": null}, "out": {"payee": "DMart", "payee_type": "merchant"}}
+{"in": {"merchant": "SHELL", "vpa": null}, "out": {"payee": "Shell", "payee_type": "merchant"}}
+{"in": {"merchant": "ATM NETFLI", "vpa": null}, "out": {"payee": "ATM Netfli", "payee_type": "merchant"}}
+{"in": {"merchant": "CARREFOUR", "vpa": null}, "out": {"payee": "Carrefour", "payee_type": "person"}}
+{"in": {"merchant": "ATM MYNTRA", "vpa": null}, "out": {"payee": "Myntra", "payee_type": "merchant"}}
+{"in": {"merchant": "COSTCO", "vpa": null}, "out": {"payee": "Costco", "payee_type": "person"}}
+{"in": {"merchant": "ZERODHA", "vpa": null}, "out": {"payee": "Zerodha", "payee_type": "merchant"}}
+{"in": {"merchant": "ADNOC", "vpa": null}, "out": {"payee": "Adnoc", "payee_type": "person"}}
+{"in": {"merchant": "REDBUS", "vpa": null}, "out": {"payee": "redBus", "payee_type": "merchant"}}
+{"in": {"merchant": "LIC", "vpa": null}, "out": {"payee": "LIC", "payee_type": "merchant"}}

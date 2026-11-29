@@ -10,6 +10,7 @@ analyzer:
     - macos/**
     - linux/**
     - "**/*.g.dart"
+    - packages/**          # each package has its own analysis_options
   errors:
     avoid_print: error            # use AppLogger
     unused_import: error
