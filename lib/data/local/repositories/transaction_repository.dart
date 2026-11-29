@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:sqflite/sqflite.dart';
 import 'package:koin/data/local/app_database.dart';
 import 'package:koin/data/local/models/transaction_model.dart';
+import 'package:sqflite/sqflite.dart';
 
 class TransactionRepository extends GetxService {
   static TransactionRepository get instance => Get.find();

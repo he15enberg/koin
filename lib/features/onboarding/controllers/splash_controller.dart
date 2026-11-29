@@ -1,16 +1,16 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:koin/data/local/repositories/settings_repository.dart';
 import 'package:koin/features/onboarding/screens/onboarding/onboarding.dart';
-import 'package:koin/features/onboarding/screens/permissions/location_permission.dart';
 import 'package:koin/features/onboarding/screens/permissions/notification_permission.dart';
-import 'package:koin/features/onboarding/screens/personal_info/personal_info.dart';
 import 'package:koin/features/onboarding/screens/permissions/sms_permission.dart';
+import 'package:koin/features/onboarding/screens/personal_info/personal_info.dart';
 import 'package:koin/features/onboarding/screens/sms_data/sms_data.dart';
-import 'package:koin/features/transactions/controllers/transaction_controller.dart';
 import 'package:koin/navigation_menu.dart';
 import 'package:koin/services/sms_engine/sms_listener_service.dart';
+import 'package:koin/utils/logging/logger.dart';
 
 class SplashController extends GetxController {
   static SplashController get instance => Get.find();
@@ -25,7 +25,7 @@ class SplashController extends GetxController {
     FlutterNativeSplash.remove();
 
     // Small delay to ensure the database is ready
-    await Future.delayed(Duration(milliseconds: 100));
+    await Future.delayed(const Duration(milliseconds: 100));
 
     await _checkAndNavigate();
   }
@@ -41,23 +41,21 @@ class SplashController extends GetxController {
 
       // Navigate based on completion status
       if (!settings.onboardingCompleted) {
-        Get.offAll(() => const OnBoardingScreen());
+        unawaited(Get.offAll(() => const OnboardingScreen()));
       } else if (!settings.personalInfoCompleted) {
-        Get.offAll(() => const PersonaInfoScreen());
+        unawaited(Get.offAll(() => const PersonalInfoScreen()));
       } else if (!settings.smsContactGranted) {
-        Get.offAll(() => const SmsPermissionScreen());
+        unawaited(Get.offAll(() => const SmsPermissionScreen()));
       } else if (!settings.notificationGranted) {
-        Get.offAll(() => const NotificationPermissionScreen());
-      } else if (!settings.locationGranted) {
-        Get.offAll(() => const LocationPermissionScreen());
+        unawaited(Get.offAll(() => const NotificationPermissionScreen()));
       } else if (!settings.smsProcessingCompleted) {
-        Get.offAll(() => const SmsDataScreen());
+        unawaited(Get.offAll(() => const SmsDataScreen()));
       } else {
-        Get.offAll(() => const NavigationMenu());
+        unawaited(Get.offAll(() => const NavigationMenu()));
       }
     } catch (e) {
-      print('Error in splash navigation: $e');
-      Get.offAll(() => const OnBoardingScreen()); // Fallback
+      AppLogger.error('Error in splash navigation: $e');
+      unawaited(Get.offAll(() => const OnboardingScreen())); // fallback
     }
   }
 }

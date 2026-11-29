@@ -1,12 +1,12 @@
-import 'dart:isolate';
+import 'package:flutter_sms_inbox/flutter_sms_inbox.dart';
 import 'package:get/get.dart';
 import 'package:koin/data/local/repositories/settings_repository.dart';
 import 'package:koin/data/local/repositories/transaction_repository.dart';
-import 'package:koin/services/sms_engine/sms_transaction_model.dart';
-import 'package:flutter_sms_inbox/flutter_sms_inbox.dart';
 import 'package:koin/services/sms_engine/bank_directory.dart';
-import 'package:koin/services/sms_engine/sms_parser.dart';
 import 'package:koin/services/sms_engine/sms_listener_service.dart';
+import 'package:koin/services/sms_engine/sms_parser.dart';
+import 'package:koin/services/sms_engine/sms_transaction_model.dart';
+import 'package:koin/utils/logging/logger.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SmsProcessingController extends GetxController {
@@ -70,7 +70,9 @@ class SmsProcessingController extends GetxController {
         }
 
         progress.value = 0.5 + (0.3 * (i + batchSize) / bankMessages.length);
-        await Future.delayed(Duration(milliseconds: 1)); // Prevent blocking
+        await Future.delayed(
+          const Duration(milliseconds: 1),
+        ); // Prevent blocking
       }
 
       progress.value = 0.8;
@@ -93,7 +95,7 @@ class SmsProcessingController extends GetxController {
       loadingMessage.value =
           'Found ${processedTransactions.length} transactions';
 
-      await Future.delayed(Duration(milliseconds: 500));
+      await Future.delayed(const Duration(milliseconds: 500));
       isProcessingComplete.value = true; // Set processing complete
       isLoading.value = false;
     } catch (e) {
@@ -102,7 +104,7 @@ class SmsProcessingController extends GetxController {
   }
 
   void _showError(String message) {
-    print(message);
+    AppLogger.debug(message);
     loadingMessage.value = message;
     isLoading.value = false;
     progress.value = 0.0;
@@ -122,12 +124,12 @@ class SmsProcessingController extends GetxController {
       final success = await SmsListenerService.initialize();
 
       if (success) {
-        print('Real-time SMS monitoring started successfully');
+        AppLogger.debug('Real-time SMS monitoring started successfully');
       } else {
-        print('Failed to start real-time SMS monitoring');
+        AppLogger.error('Failed to start real-time SMS monitoring');
       }
     } catch (e) {
-      print('Error completing SMS processing setup: $e');
+      AppLogger.error('Error completing SMS processing setup: $e');
     }
   }
 }

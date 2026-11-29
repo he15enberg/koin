@@ -17,7 +17,6 @@ class _MonthlyBarChartState extends State<MonthlyBarChart> {
   double maxY = 0;
   int visibleCount = 5; // bars visible at a time
   static const double barWidth = 60; // Increased spacing between bars
-  static const int yAxisSegments = 6; // 0 + 5 equal divisions
 
   @override
   void initState() {
@@ -37,7 +36,7 @@ class _MonthlyBarChartState extends State<MonthlyBarChart> {
     if (visibleData.isEmpty) return;
 
     final newMax = visibleData
-        .map((e) => (e["amount"] as num).toDouble())
+        .map((e) => (e['amount'] as num).toDouble())
         .reduce((a, b) => a > b ? a : b);
 
     // Round up to nice number for better Y-axis display
@@ -106,7 +105,7 @@ class _MonthlyBarChartState extends State<MonthlyBarChart> {
                                 return Padding(
                                   padding: const EdgeInsets.only(top: 8.0),
                                   child: Text(
-                                    widget.data[index]["month"],
+                                    widget.data[index]['month'],
                                     style: const TextStyle(
                                       fontSize: 12,
                                       color: Colors.grey,
@@ -127,7 +126,7 @@ class _MonthlyBarChartState extends State<MonthlyBarChart> {
                             showTitles: true,
                             getTitlesWidget: (value, meta) {
                               final index = value.toInt();
-                              final amount = widget.data[index]["amount"];
+                              final amount = widget.data[index]['amount'];
                               if (index >= 0 && index < widget.data.length) {
                                 return Padding(
                                   padding: const EdgeInsets.only(top: 8.0),
@@ -147,11 +146,11 @@ class _MonthlyBarChartState extends State<MonthlyBarChart> {
                           ),
                         ),
                       ),
-                      gridData: FlGridData(show: false),
+                      gridData: const FlGridData(show: false),
                       borderData: FlBorderData(show: false),
                       barGroups: widget.data.asMap().entries.map((entry) {
                         final index = entry.key;
-                        final amount = (entry.value["amount"] as num)
+                        final amount = (entry.value['amount'] as num)
                             .toDouble();
                         final isSelected = index == selectedIndex;
 
@@ -170,7 +169,7 @@ class _MonthlyBarChartState extends State<MonthlyBarChart> {
                                 show:
                                     isSelected, // Show grey background when selected
                                 toY: maxY * 1.1, // Match the chart maxY
-                                color: Colors.grey.withOpacity(0.3),
+                                color: Colors.grey.withValues(alpha: 0.3),
                                 // width: barWidth, // Make background cover full bar width including spacing
                               ),
                             ),
@@ -212,13 +211,6 @@ class _MonthlyBarChartState extends State<MonthlyBarChart> {
           ),
       ],
     );
-  }
-
-  String _formatAxisLabel(double value) {
-    if (value >= 1000) {
-      return '${(value / 1000).toStringAsFixed(1)}K';
-    }
-    return value.toInt().toString();
   }
 
   String _formatAmount(dynamic amount) {

@@ -16,13 +16,13 @@ class KTransactionSection extends StatelessWidget {
   final Widget? action;
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return Container(
-      margin: EdgeInsets.only(top: 15),
-      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+      margin: const EdgeInsets.only(top: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
       decoration: BoxDecoration(
-        color: isDark ? TColors.dark : Colors.white,
+        color: isDark ? AppColors.dark : Colors.white,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -30,16 +30,16 @@ class KTransactionSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, color: TColors.darkGrey, size: 20),
-              SizedBox(width: 7.5),
+              Icon(icon, color: AppColors.darkGrey, size: 20),
+              const SizedBox(width: 7.5),
               Text(
                 title,
                 style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   // fontWeight: FontWeight.bold,
-                  color: TColors.darkGrey,
+                  color: AppColors.darkGrey,
                 ),
               ),
-              Spacer(),
+              const Spacer(),
               action ?? Container(),
             ],
           ),

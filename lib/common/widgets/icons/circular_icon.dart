@@ -7,8 +7,8 @@ class KCircularIcon extends StatelessWidget {
     required this.icon,
     this.size = 45,
     this.iconSize = 25,
-    this.backgroundColor = TColors.accent,
-    this.iconColor = TColors.primary,
+    this.backgroundColor = AppColors.accent,
+    this.iconColor = AppColors.primary,
   });
   final IconData icon;
   final double size;

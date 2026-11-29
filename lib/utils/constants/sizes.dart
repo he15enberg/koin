@@ -1,4 +1,6 @@
-class TSizes {
+class AppSizes {
+  AppSizes._();
+
   // Padding and margin sizes
   static const double xs = 4.0;
   static const double sm = 8.0;
@@ -42,11 +44,6 @@ class TSizes {
   // Divider height
   static const double dividerHeight = 1.0;
 
-  // Product item dimensions
-  static const double productImageSize = 120.0;
-  static const double productImageRadius = 16.0;
-  static const double productItemHeight = 160.0;
-
   // Input field
   static const double inputFieldRadius = 12.0;
   static const double spaceBtwInputFields = 16.0;
@@ -58,12 +55,6 @@ class TSizes {
   static const double cardRadiusXs = 6.0;
   static const double cardElevation = 2.0;
 
-  // Image carousel height
-  static const double imageCarouselHeight = 200.0;
-
   // Loading indicator size
   static const double loadingIndicatorSize = 36.0;
-
-  // Grid view spacing
-  static const double gridViewSpacing = 16.0;
 }

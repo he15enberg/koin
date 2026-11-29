@@ -4,20 +4,20 @@ import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/constants/sizes.dart';
 import 'package:koin/utils/device/device_utility.dart';
 
-class OnBoardingSkip extends StatelessWidget {
-  const OnBoardingSkip({super.key});
+class OnboardingSkip extends StatelessWidget {
+  const OnboardingSkip({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      top: TDeviceUtils.getAppBarHeight(),
-      right: TSizes.defaultSpace,
+      top: DeviceUtils.getAppBarHeight(),
+      right: AppSizes.defaultSpace,
       child: TextButton(
-        onPressed: () => OnBoardingController.instance.skipPage(),
+        onPressed: () => OnboardingController.instance.skipPage(),
         child: Text(
-          "Skip",
+          'Skip',
           style: Theme.of(context).textTheme.bodyMedium!.apply(
-            color: TColors.primary,
+            color: AppColors.primary,
             fontSizeFactor: 1.5,
           ),
         ),

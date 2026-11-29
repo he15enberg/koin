@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:koin/common/widgets/images/onboarding_image.dart';
-import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/constants/sizes.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
-class OnBoardingPage extends StatelessWidget {
-  const OnBoardingPage({
+class OnboardingPage extends StatelessWidget {
+  const OnboardingPage({
     super.key,
     required this.image,
     required this.title,
@@ -15,17 +14,17 @@ class OnBoardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: THelperFunctions.screenHeight(),
-      width: THelperFunctions.screenWidth(),
+    return SizedBox(
+      height: HelperFunctions.screenHeight(),
+      width: HelperFunctions.screenWidth(),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          KOnboadingImage(image: image),
+          KOnboardingImage(image: image),
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: TSizes.defaultSpace * 1.25,
-              vertical: TSizes.spaceBtwInputFields,
+              horizontal: AppSizes.defaultSpace * 1.25,
+              vertical: AppSizes.spaceBtwInputFields,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,7 +33,7 @@ class OnBoardingPage extends StatelessWidget {
                 // ShaderMask(
                 //   shaderCallback: (bounds) {
                 //     return LinearGradient(
-                //       colors: [TColors.primary, TColors.primary.withAlpha(150)],
+                //       colors: [AppColors.primary, AppColors.primary.withAlpha(150)],
                 //     ).createShader(
                 //       Rect.fromLTWH(0, 0, bounds.width, bounds.height),
                 //     );
@@ -58,7 +57,7 @@ class OnBoardingPage extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: TSizes.defaultSpace * 3),
+          const SizedBox(height: AppSizes.defaultSpace * 3),
         ],
       ),
     );

@@ -27,7 +27,7 @@ class KSettingsTile extends StatelessWidget {
           border: showDivider
               ? Border(
                   bottom: BorderSide(
-                    color: isDark ? TColors.darkestGrey : TColors.grey,
+                    color: isDark ? AppColors.darkestGrey : AppColors.grey,
                   ),
                 )
               : null,
@@ -41,7 +41,7 @@ class KSettingsTile extends StatelessWidget {
               padding: 6,
               icon: icon,
               iconColor: Colors.white,
-              backgroundColor: TColors.primary,
+              backgroundColor: AppColors.primary,
             ),
             Expanded(
               child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -54,11 +54,11 @@ class KSettingsTile extends StatelessWidget {
   }
 }
 
-class KSettingsListViewBuilder extends StatelessWidget {
+class KSettingsListView extends StatelessWidget {
   final List<Map<String, dynamic>> settings;
   final bool isDark;
 
-  const KSettingsListViewBuilder({
+  const KSettingsListView({
     super.key,
     required this.settings,
     required this.isDark,
@@ -71,7 +71,7 @@ class KSettingsListViewBuilder extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: isDark ? TColors.dark : Colors.white,
+        color: isDark ? AppColors.dark : Colors.white,
       ),
       child: ListView.builder(
         shrinkWrap: true,
@@ -81,14 +81,14 @@ class KSettingsListViewBuilder extends StatelessWidget {
         itemBuilder: (context, index) {
           final setting = settings[index];
           return KSettingsTile(
-            name: setting["name"] as String,
-            icon: setting["icon"] as IconData,
+            name: setting['name'] as String,
+            icon: setting['icon'] as IconData,
             showDivider: index != settings.length - 1,
             isDark: isDark,
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => setting["widget"] as Widget,
+                builder: (context) => setting['widget'] as Widget,
               ),
             ),
           );

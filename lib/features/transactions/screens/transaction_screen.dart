@@ -7,9 +7,9 @@ import 'package:koin/common/widgets/transaction/section.dart';
 import 'package:koin/common/widgets/transaction/transaction_box.dart';
 import 'package:koin/data/local/models/transaction_model.dart';
 import 'package:koin/features/transactions/controllers/transaction_controller.dart';
-import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/services/sms_engine/bank_directory.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/constants/colors.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class TransactionScreen extends StatelessWidget {
@@ -17,17 +17,17 @@ class TransactionScreen extends StatelessWidget {
   final TransactionModel transaction;
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
     final transactionController = TransactionController.instance;
     return Scaffold(
       // backgroundColor: Color.alphaBlend(
       //   Colors.white.withOpacity(0.95), // amount of white to mix in
-      //   KFormatters.getCategoryInfo(transaction.category)["color"],
+      //   Formatters.getCategoryInfo(transaction.category)["color"],
       // ),
       appBar: KScreenAppBar(
         text:
             "${transaction.smsType.name.toString().capitalize ?? "Unknown"} Transaction",
-        action: KSimpleCircularIconButton(
+        action: const KSimpleCircularIconButton(
           icon: Iconsax.menu,
           iconsize: 17.5,
           padding: 7,
@@ -40,22 +40,25 @@ class TransactionScreen extends StatelessWidget {
             children: [
               //Transaction Box Widget
               KTransactionBox(
-                date: KFormatters.formatDateTimeToLongString(
+                date: Formatters.formatDateTimeToLongString(
                   transaction.dateTime,
                 ),
                 merchantName: transaction.merchantName,
-                visitsText: "62 visits",
+                visitsText: '62 visits',
                 smsType: transaction.smsType,
-                amount: KFormatters.formatToRupees(transaction.amount),
+                amount: Formatters.formatToRupees(transaction.amount),
                 category: transaction.category,
                 isDark: isDark,
               ),
 
-              SizedBox(height: 15),
+              const SizedBox(height: 15),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
-                  color: TColors.accent.withAlpha((255 * 0.5).toInt()),
+                  color: AppColors.accent.withAlpha((255 * 0.5).toInt()),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
@@ -97,7 +100,7 @@ class TransactionScreen extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          "Expense",
+                          'Expense',
                           style: Theme.of(context).textTheme.bodySmall!,
                         ),
                         Obx(
@@ -121,53 +124,56 @@ class TransactionScreen extends StatelessWidget {
                 ),
               ),
 
-              KTransactionSection(
+              const KTransactionSection(
                 icon: Iconsax.note_1,
-                title: "Notes",
+                title: 'Notes',
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 7.5),
+                  padding: EdgeInsets.only(top: 7.5),
                   child: TextField(),
                 ),
               ),
-              KTransactionSection(
+              const KTransactionSection(
                 icon: Iconsax.tag,
-                title: "Tags",
+                title: 'Tags',
                 action: Icon(Iconsax.add),
               ),
               KTransactionSection(
                 icon: Iconsax.firstline,
-                title: "Other Info",
+                title: 'Other Info',
                 child: Padding(
                   padding: const EdgeInsets.only(top: 7.5),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Location",
+                        'Location',
                         style: Theme.of(context).textTheme.labelMedium!,
                       ),
-                      Text("See Map"),
-                      Divider(),
+                      const Text('See Map'),
+                      const Divider(),
                       Text(
-                        "Ref No",
+                        'Ref No',
                         style: Theme.of(context).textTheme.labelMedium!,
                       ),
-                      Text(transaction.referenceNumber ?? "Unknown"),
-                      Divider(),
+                      Text(
+                        transaction.referenceNumber.isEmpty
+                            ? 'Unknown'
+                            : transaction.referenceNumber,
+                      ),
+                      const Divider(),
 
                       Text(
-                        "SMS",
+                        'SMS',
                         style: Theme.of(context).textTheme.labelMedium!,
                       ),
                       Text(
-                        "[${transaction.messageAddress}]\n${transaction.messageBody}" ??
-                            "Unknown",
+                        '[${transaction.messageAddress}]\n${transaction.messageBody}',
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(height: 15),
+              const SizedBox(height: 15),
             ],
           ),
         ),

@@ -19,23 +19,23 @@ class SmsDataScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: TSizes.defaultSpace * 1.25,
-            vertical: TSizes.defaultSpace * 2,
+            horizontal: AppSizes.defaultSpace * 1.25,
+            vertical: AppSizes.defaultSpace * 2,
           ),
           child: Column(
             children: [
-              SizedBox(height: TSizes.defaultSpace),
+              const SizedBox(height: AppSizes.defaultSpace),
               // Header
               ShaderMask(
                 shaderCallback: (bounds) =>
-                    LinearGradient(
-                      colors: [TColors.primary, TColors.accent],
+                    const LinearGradient(
+                      colors: [AppColors.primary, AppColors.accent],
                     ).createShader(
                       Rect.fromLTWH(0, 0, bounds.width, bounds.height),
                     ),
                 blendMode: BlendMode.srcIn,
                 child: Text(
-                  "koin",
+                  'koin',
                   style: Theme.of(
                     context,
                   ).textTheme.headlineLarge!.copyWith(fontSize: 60),
@@ -43,10 +43,10 @@ class SmsDataScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                "Know your money",
+                'Know your money',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              KOnboadingImage(image: TImages.onBoardingImage2),
+              const KOnboardingImage(image: AppImages.onBoardingImage2),
               const SizedBox(height: 40),
               // _buildLoadingSection(smsProcessingController, context),
               Obx(() {
@@ -91,7 +91,7 @@ class SmsDataScreen extends StatelessWidget {
               controller.processSmsMessages();
               controller.completeProcessingAndStartListener();
             },
-            child: Text("Extract Transactions"),
+            child: const Text('Extract Transactions'),
           ),
         ),
       ],
@@ -127,7 +127,9 @@ class SmsDataScreen extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: controller.progress.value,
                   backgroundColor: Colors.grey[300],
-                  valueColor: AlwaysStoppedAnimation<Color>(TColors.primary),
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                    AppColors.primary,
+                  ),
                   minHeight: 7.5,
                 ),
               ),
@@ -182,9 +184,9 @@ class SmsDataScreen extends StatelessWidget {
             // In _buildSuccessSection, change the button onPressed to:
             onPressed: () {
               SettingsRepository.instance.setSmsProcessingCompleted();
-              Get.to(() => NavigationMenu());
+              Get.to(() => const NavigationMenu());
             },
-            child: Text("Proceed"),
+            child: const Text('Proceed'),
           ),
         ),
       ],

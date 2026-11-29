@@ -3,7 +3,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:koin/common/widgets/button/section_expand_button.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class KDuesAndReminders extends StatelessWidget {
@@ -11,11 +11,13 @@ class KDuesAndReminders extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? TColors.dark : const Color.fromARGB(255, 250, 250, 250),
+        color: isDark
+            ? AppColors.dark
+            : const Color.fromARGB(255, 250, 250, 250),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -26,13 +28,13 @@ class KDuesAndReminders extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Dues & Reminders",
+                  'Dues & Reminders',
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: THelperFunctions.getThemeModeColor(),
+                    color: HelperFunctions.getThemeModeColor(),
                   ),
                 ),
-                Icon(Icons.add),
+                const Icon(Icons.add),
               ],
             ),
           ),
@@ -46,43 +48,43 @@ class KDuesAndReminders extends StatelessWidget {
                   width: 250, // Fixed width for each item
                   margin: EdgeInsets.only(left: 15, right: index == 4 ? 15 : 0),
                   decoration: BoxDecoration(
-                    color: isDark ? TColors.dark : Colors.white,
+                    color: isDark ? AppColors.dark : Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: isDark ? TColors.darkerGrey : TColors.grey,
+                      color: isDark ? AppColors.darkerGrey : AppColors.grey,
                     ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: EdgeInsets.symmetric(
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 7.5,
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.vertical(
+                          borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(9),
                           ),
-                          color: THelperFunctions.getPrimaryWithOpecity(
+                          color: HelperFunctions.getPrimaryWithOpacity(
                             opacity: 0.2,
                           ),
                         ),
                         child: Row(
                           spacing: 5,
                           children: [
-                            KSimpleCircularIconButton(
+                            const KSimpleCircularIconButton(
                               iconsize: 17.5,
                               icon: Iconsax.refresh_circle,
-                              backgroundColor: TColors.primary,
+                              backgroundColor: AppColors.primary,
                               iconColor: Colors.white,
                             ),
                             Text(
-                              "Repeats Monthly",
+                              'Repeats Monthly',
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                             Text(
-                              "31 Aug 25",
+                              '31 Aug 25',
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                           ],
@@ -90,7 +92,7 @@ class KDuesAndReminders extends StatelessWidget {
                       ),
                       Expanded(
                         child: Container(
-                          padding: EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(8),
                           child: Row(
                             spacing: 5,
                             crossAxisAlignment: CrossAxisAlignment.center,
@@ -101,15 +103,15 @@ class KDuesAndReminders extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Flexible(
+                                    const Flexible(
                                       child: Text(
-                                        "John Doe",
+                                        'John Doe',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                     Text(
-                                      KFormatters.formatToRupees(25000),
+                                      Formatters.formatToRupees(25000),
                                       style: Theme.of(
                                         context,
                                       ).textTheme.bodyLarge,
@@ -122,7 +124,7 @@ class KDuesAndReminders extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    "Set reminder?",
+                                    'Set reminder?',
                                     style: Theme.of(
                                       context,
                                     ).textTheme.labelMedium,
@@ -132,19 +134,19 @@ class KDuesAndReminders extends StatelessWidget {
                                     mainAxisSize: MainAxisSize.min, // Key fix
                                     children: [
                                       Text(
-                                        "Yes",
+                                        'Yes',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyLarge!
-                                            .copyWith(color: TColors.primary),
+                                            .copyWith(color: AppColors.primary),
                                       ),
-                                      SizedBox(width: 4),
+                                      const SizedBox(width: 4),
                                       Text(
-                                        "No",
+                                        'No',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyLarge!
-                                            .copyWith(color: TColors.primary),
+                                            .copyWith(color: AppColors.primary),
                                       ),
                                     ],
                                   ),
@@ -162,7 +164,7 @@ class KDuesAndReminders extends StatelessWidget {
           ),
           const SizedBox(height: 7.5),
 
-          KSectionExpandButton(),
+          const KSectionExpandButton(),
           const SizedBox(height: 7.5),
         ],
       ),

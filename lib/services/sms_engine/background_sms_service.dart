@@ -6,9 +6,10 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:koin/data/local/app_database.dart';
 import 'package:koin/data/local/repositories/transaction_repository.dart';
-import 'package:koin/services/sms_engine/sms_transaction_model.dart';
 import 'package:koin/services/sms_engine/bank_directory.dart';
 import 'package:koin/services/sms_engine/sms_parser.dart';
+import 'package:koin/services/sms_engine/sms_transaction_model.dart';
+import 'package:koin/utils/logging/logger.dart';
 
 @pragma('vm:entry-point')
 class BackgroundSmsService {
@@ -28,7 +29,7 @@ class BackgroundSmsService {
   }
 
   @pragma('vm:entry-point')
-  static void onStart(ServiceInstance service) async {
+  static Future<void> onStart(ServiceInstance service) async {
     DartPluginRegistrant.ensureInitialized();
 
     try {
@@ -47,9 +48,9 @@ class BackgroundSmsService {
         },
       );
 
-      print('Background SMS service started successfully');
+      AppLogger.debug('Background SMS service started successfully');
     } catch (e) {
-      print('Error starting background SMS service: $e');
+      AppLogger.error('Error starting background SMS service: $e');
     }
   }
 
@@ -81,7 +82,7 @@ class BackgroundSmsService {
         }
       }
     } catch (e) {
-      print('Error processing background SMS: $e');
+      AppLogger.error('Error processing background SMS: $e');
     }
   }
 

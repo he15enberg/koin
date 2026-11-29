@@ -3,7 +3,7 @@ import 'package:get/get_utils/get_utils.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/data/local/models/transaction_model.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 
 class KTransactionBox extends StatelessWidget {
   final String date;
@@ -30,7 +30,7 @@ class KTransactionBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
       decoration: BoxDecoration(
-        color: isDark ? TColors.dark : Colors.white,
+        color: isDark ? AppColors.dark : Colors.white,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -57,7 +57,9 @@ class KTransactionBox extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: isDark ? TColors.darkestGrey : TColors.softGrey,
+                      color: isDark
+                          ? AppColors.darkestGrey
+                          : AppColors.softGrey,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -94,7 +96,7 @@ class KTransactionBox extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
             decoration: BoxDecoration(
-              color: isDark ? TColors.darkestGrey : TColors.softGrey,
+              color: isDark ? AppColors.darkestGrey : AppColors.softGrey,
               borderRadius: BorderRadius.circular(100),
             ),
             child: Row(
@@ -104,16 +106,16 @@ class KTransactionBox extends StatelessWidget {
                 KSimpleCircularIconButton(
                   padding: 5,
                   iconsize: 20,
-                  icon: KFormatters.getCategoryInfo(category)["icon"],
-                  backgroundColor: KFormatters.getCategoryInfo(
+                  icon: Formatters.getCategoryInfo(category)['icon'],
+                  backgroundColor: Formatters.getCategoryInfo(
                     category,
-                  )["color"],
+                  )['color'],
                   iconColor: Colors.white,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 7.5),
                   child: Text(
-                    (category.isNotEmpty ? category.capitalize : "Unknown")!,
+                    (category.isNotEmpty ? category.capitalize : 'Unknown')!,
                     style: Theme.of(context).textTheme.titleLarge!,
                   ),
                 ),

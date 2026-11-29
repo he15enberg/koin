@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -5,8 +7,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:koin/data/local/repositories/settings_repository.dart';
 import 'package:koin/features/onboarding/screens/permissions/sms_permission.dart';
 
-class PersonaInfoController extends GetxController {
-  static PersonaInfoController get instance => Get.find();
+class PersonalInfoController extends GetxController {
+  static PersonalInfoController get instance => Get.find();
 
   final usernameController = TextEditingController();
   final phoneNumberController = TextEditingController();
@@ -38,7 +40,7 @@ class PersonaInfoController extends GetxController {
       await service.save();
 
       // Go to permissions screen
-      Get.offAll(() => const SmsPermissionScreen());
+      unawaited(Get.offAll(() => const SmsPermissionScreen()));
     }
   }
 

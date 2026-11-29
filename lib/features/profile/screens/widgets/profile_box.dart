@@ -13,20 +13,20 @@ class KProfileBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-      margin: EdgeInsets.symmetric(vertical: 15),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+      margin: const EdgeInsets.symmetric(vertical: 15),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: isDark ? TColors.darkestGrey : TColors.darkGrey,
+          color: isDark ? AppColors.darkestGrey : AppColors.darkGrey,
         ),
       ),
       child: Obx(
         () => profileController.isLoading.value
-            ? Row(
+            ? const Row(
                 children: [
                   KShimmerEffect(width: 50, height: 50, radius: 100),
                   SizedBox(width: 7.5),
@@ -52,13 +52,13 @@ class KProfileBox extends StatelessWidget {
                             width: 50,
                           )
                         : Image.asset(
-                            TImages.user,
+                            AppImages.user,
                             fit: BoxFit.cover,
                             height: 50,
                             width: 50,
                           ),
                   ),
-                  SizedBox(width: 7.5),
+                  const SizedBox(width: 7.5),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,13 +70,13 @@ class KProfileBox extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyLarge!
                               .copyWith(fontWeight: FontWeight.bold),
                         ),
-                        SizedBox(height: 2.5),
+                        const SizedBox(height: 2.5),
 
                         Text(
-                          "+91 ${profileController.phoneNumber.value}",
+                          '+91 ${profileController.phoneNumber.value}',
                           style: Theme.of(context).textTheme.bodyLarge!
                               .copyWith(
-                                color: THelperFunctions.getThemeModeColor(
+                                color: HelperFunctions.getThemeModeColor(
                                   opacity: 0.5,
                                 ),
                               ),

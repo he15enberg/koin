@@ -1,8 +1,5 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:koin/common/widgets/shimmers/shimmer_effect.dart';
 import 'package:koin/features/profile/controllers/profile_controller.dart';
 import 'package:koin/utils/constants/image_strings.dart';
@@ -18,10 +15,10 @@ class KHomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Container(
       height: preferredSize.height,
       margin: const EdgeInsets.only(top: 40),
-      padding: const EdgeInsets.symmetric(horizontal: TSizes.defaultSpace),
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.defaultSpace),
       child: Obx(
         () => profileController.isLoading.value
-            ? Row(
+            ? const Row(
                 children: [
                   KShimmerEffect(width: 35, height: 35, radius: 100),
                   SizedBox(width: 15),
@@ -43,7 +40,7 @@ class KHomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 width: 35,
                               )
                             : Image.asset(
-                                TImages.user,
+                                AppImages.user,
                                 fit: BoxFit.cover,
                                 height: 35,
                                 width: 35,
@@ -70,7 +67,7 @@ class KHomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                   Icon(
                     Icons.search,
-                    color: THelperFunctions.getThemeModeColor(),
+                    color: HelperFunctions.getThemeModeColor(),
                   ),
                 ],
               ),

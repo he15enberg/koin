@@ -1,8 +1,9 @@
 import 'package:flutter_sms_inbox/flutter_sms_inbox.dart';
-import 'package:koin/services/sms_engine/sms_transaction_model.dart';
 import 'package:koin/services/sms_engine/bank_directory.dart';
 import 'package:koin/services/sms_engine/category_classifier.dart';
 import 'package:koin/services/sms_engine/merchant_extractor.dart';
+import 'package:koin/services/sms_engine/sms_transaction_model.dart';
+import 'package:koin/utils/logging/logger.dart';
 
 class SmsParser {
   static SmsTransactionModel? parseTransaction(dynamic msg) {
@@ -124,7 +125,7 @@ class SmsParser {
         category: category,
       );
     } catch (e) {
-      print('Error parsing transaction: $e');
+      AppLogger.error('Error parsing transaction: $e');
       return null;
     }
   }
@@ -184,10 +185,7 @@ class SmsParserHelper {
   // Sender codes that are structurally non-transactional (verified against
   // real data: HDFCBN carries only credit-card/loan marketing, RBISAY only
   // carries RBI's public fraud-awareness broadcasts) -- never a real txn.
-  static const List<String> nonTransactionalSenderCodes = [
-    'HDFCBN',
-    'RBISAY',
-  ];
+  static const List<String> nonTransactionalSenderCodes = ['HDFCBN', 'RBISAY'];
 
   static SmsTransactionType getTransactionType(String body) {
     final lowerBody = body.toLowerCase();

@@ -5,11 +5,10 @@ import 'package:koin/common/widgets/button/section_expand_button.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/common/widgets/button/utility_icon_button.dart';
 import 'package:koin/data/local/models/transaction_model.dart';
-import 'package:koin/features/transactions/controllers/transaction_controller.dart';
 import 'package:koin/features/transactions/screens/all_transactions/all_transactions_screen.dart';
 import 'package:koin/features/transactions/screens/transaction_screen.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class KTransactionsListView extends StatelessWidget {
@@ -27,11 +26,11 @@ class KTransactionsListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? TColors.dark : Colors.white,
+        color: isDark ? AppColors.dark : Colors.white,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -42,13 +41,13 @@ class KTransactionsListView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Recent Transactions",
+                  'Recent Transactions',
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: THelperFunctions.getThemeModeColor(),
+                    color: HelperFunctions.getThemeModeColor(),
                   ),
                 ),
-                const KUtilityIconButton(text: "Add", icon: Iconsax.add_circle),
+                const KUtilityIconButton(text: 'Add', icon: Iconsax.add_circle),
               ],
             ),
           ),
@@ -84,8 +83,8 @@ class KTransactionsListView extends StatelessWidget {
                           : Border(
                               bottom: BorderSide(
                                 color: isDark
-                                    ? TColors.darkerGrey
-                                    : TColors.grey,
+                                    ? AppColors.darkerGrey
+                                    : AppColors.grey,
                               ),
                             ),
                     ),
@@ -94,12 +93,12 @@ class KTransactionsListView extends StatelessWidget {
                         KSimpleCircularIconButton(
                           padding: 5,
                           iconsize: 20,
-                          icon: KFormatters.getCategoryInfo(
+                          icon: Formatters.getCategoryInfo(
                             transaction.category,
-                          )["icon"],
-                          backgroundColor: KFormatters.getCategoryInfo(
+                          )['icon'],
+                          backgroundColor: Formatters.getCategoryInfo(
                             transaction.category,
-                          )["color"],
+                          )['color'],
                           iconColor: Colors.white,
                         ),
                         Expanded(
@@ -122,9 +121,7 @@ class KTransactionsListView extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  KFormatters.formatToRupees(
-                                    transaction.amount,
-                                  ),
+                                  Formatters.formatToRupees(transaction.amount),
                                   style: Theme.of(context).textTheme.bodyLarge,
                                 ),
                                 const SizedBox(width: 5),
@@ -142,7 +139,7 @@ class KTransactionsListView extends StatelessWidget {
                               ],
                             ),
                             Text(
-                              KFormatters.formatToShortDate(
+                              Formatters.formatToShortDate(
                                 transaction.dateTime,
                               ),
                               style: Theme.of(context).textTheme.labelMedium,
@@ -161,7 +158,7 @@ class KTransactionsListView extends StatelessWidget {
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => AllTransactionsScreen(),
+                      builder: (context) => const AllTransactionsScreen(),
                     ),
                   ),
                 )

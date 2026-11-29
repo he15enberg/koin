@@ -1,36 +1,33 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
-import 'package:koin/features/onboarding/screens/sms_data/sms_data.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:koin/common/widgets/loaders.dart';
 import 'package:koin/data/local/repositories/settings_repository.dart';
 import 'package:koin/features/onboarding/screens/permissions/notification_permission.dart';
-import 'package:koin/features/onboarding/screens/permissions/location_permission.dart';
-import 'package:koin/navigation_menu.dart';
+import 'package:koin/features/onboarding/screens/sms_data/sms_data.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class PermissionsController extends GetxController {
   static PermissionsController get instance => Get.find();
 
-  /// SMS + Contacts
-  Future<void> requestSmsAndContactPermissions() async {
+  /// SMS
+  Future<void> requestSmsPermission() async {
     final settings = SettingsRepository.instance.settings.value;
 
     if (settings.smsContactGranted) {
-      Get.to(() => const NotificationPermissionScreen());
+      unawaited(Get.to(() => const NotificationPermissionScreen()));
       return;
     }
 
-    final smsGranted = await _request(Permission.sms, "SMS");
+    final smsGranted = await _request(Permission.sms, 'SMS');
     if (!smsGranted) return;
-
-    final contactGranted = await _request(Permission.contacts, "Contacts");
-    if (!contactGranted) return;
 
     SettingsRepository.instance.settings.update((val) {
       val?.smsContactGranted = true;
     });
     await SettingsRepository.instance.save();
 
-    Get.to(() => const NotificationPermissionScreen());
+    unawaited(Get.to(() => const NotificationPermissionScreen()));
   }
 
   /// Notification
@@ -38,11 +35,11 @@ class PermissionsController extends GetxController {
     final settings = SettingsRepository.instance.settings.value;
 
     if (settings.notificationGranted) {
-      Get.to(() => const LocationPermissionScreen());
+      unawaited(Get.offAll(() => const SmsDataScreen()));
       return;
     }
 
-    final granted = await _request(Permission.notification, "Notification");
+    final granted = await _request(Permission.notification, 'Notification');
     if (!granted) return;
 
     SettingsRepository.instance.settings.update((val) {
@@ -50,27 +47,7 @@ class PermissionsController extends GetxController {
     });
     await SettingsRepository.instance.save();
 
-    Get.to(() => const LocationPermissionScreen());
-  }
-
-  /// Location
-  Future<void> requestLocationPermission() async {
-    final settings = SettingsRepository.instance.settings.value;
-
-    if (settings.locationGranted) {
-      Get.offAll(() => const SmsDataScreen());
-      return;
-    }
-
-    final granted = await _request(Permission.location, "Location");
-    if (!granted) return;
-
-    SettingsRepository.instance.settings.update((val) {
-      val?.locationGranted = true;
-    });
-    await SettingsRepository.instance.save();
-
-    Get.offAll(() => const SmsDataScreen());
+    unawaited(Get.offAll(() => const SmsDataScreen()));
   }
 
   /// Common permission requester
@@ -81,8 +58,8 @@ class PermissionsController extends GetxController {
     final result = await permission.request();
     if (!result.isGranted) {
       KLoaders.errorSnackBar(
-        title: "Permission Denied",
-        message: "$label permission is required to continue.",
+        title: 'Permission Denied',
+        message: '$label permission is required to continue.',
       );
       return false;
     }

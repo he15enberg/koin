@@ -1,4 +1,3 @@
-import 'package:animated_expand/animated_expand.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -7,10 +6,8 @@ import 'package:koin/common/styles/tab_indicator.dart';
 import 'package:koin/common/widgets/appbar/screen_appbar.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/features/transactions/controllers/all_transactions_controller.dart';
-import 'package:koin/features/transactions/screens/all_transactions/sections/transactions_section.dart';
-import 'package:koin/common/widgets/transaction/circular_budget_bar.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class AllTransactionsScreen extends StatelessWidget {
@@ -19,14 +16,14 @@ class AllTransactionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = AllTransactionsController.instance;
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return DefaultTabController(
       length: controller.tabs.length,
       child: Scaffold(
         appBar: KScreenAppBar(
           child: Expanded(
-            child: Container(
+            child: SizedBox(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -36,7 +33,7 @@ class AllTransactionsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "All Transactions",
+                          'All Transactions',
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
                         GestureDetector(
@@ -44,7 +41,7 @@ class AllTransactionsScreen extends StatelessWidget {
                           child: Row(
                             children: [
                               Text(
-                                "Jul",
+                                'Jul',
                                 style: Theme.of(
                                   context,
                                 ).textTheme.labelMedium!.copyWith(fontSize: 14),
@@ -53,7 +50,9 @@ class AllTransactionsScreen extends StatelessWidget {
                                 controller.isGraphOpen.value
                                     ? Icons.arrow_drop_up
                                     : Icons.arrow_drop_down,
-                                color: isDark ? TColors.darkGrey : TColors.dark,
+                                color: isDark
+                                    ? AppColors.darkGrey
+                                    : AppColors.dark,
                               ),
                             ],
                           ),
@@ -61,7 +60,7 @@ class AllTransactionsScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Row(
+                  const Row(
                     spacing: 7.5,
                     children: [
                       KSimpleCircularIconButton(
@@ -85,8 +84,8 @@ class AllTransactionsScreen extends StatelessWidget {
           children: [
             SizeTransition(
               sizeFactor: controller.sizeAnimation,
-              axisAlignment: -1.0,
-              child: Container(
+              alignment: Alignment.topCenter,
+              child: SizedBox(
                 height: 150,
                 width: double.infinity,
                 child: SingleChildScrollView(
@@ -94,7 +93,7 @@ class AllTransactionsScreen extends StatelessWidget {
                   child: Container(
                     height: 150,
                     width: controller.availableMonths.length * 50.0,
-                    padding: EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(16),
                     child: Obx(
                       () => BarChart(
                         BarChartData(
@@ -114,7 +113,7 @@ class AllTransactionsScreen extends StatelessWidget {
                                         .reversed
                                         .toList()[index];
                                     // Change selected month
-                                    controller.changeMonth(month["key"]);
+                                    controller.changeMonth(month['key']);
                                   }
                                 },
                           ),
@@ -128,17 +127,19 @@ class AllTransactionsScreen extends StatelessWidget {
                                 final month = entry.value;
                                 final isSelected =
                                     controller.selectedMonth.value ==
-                                    month["key"];
+                                    month['key'];
 
                                 return BarChartGroupData(
                                   x: index,
                                   barRods: [
                                     BarChartRodData(
                                       borderRadius: BorderRadius.circular(5),
-                                      toY: month["debit_total"],
+                                      toY: month['debit_total'],
                                       color: isSelected
-                                          ? TColors.primary
-                                          : TColors.primary.withOpacity(0.5),
+                                          ? AppColors.primary
+                                          : AppColors.primary.withValues(
+                                              alpha: 0.5,
+                                            ),
                                       width: 15,
                                     ),
                                   ],
@@ -157,8 +158,8 @@ class AllTransactionsScreen extends StatelessWidget {
                                       .reversed
                                       .toList()[value.toInt()];
                                   return Text(
-                                    month["month"],
-                                    style: TextStyle(fontSize: 12),
+                                    month['month'],
+                                    style: const TextStyle(fontSize: 12),
                                   );
                                 },
                               ),
@@ -172,10 +173,10 @@ class AllTransactionsScreen extends StatelessWidget {
                                       .reversed
                                       .toList()[value.toInt()];
                                   return Text(
-                                    KFormatters.formatAmountToKRupees(
-                                      month["debit_total"],
+                                    Formatters.formatAmountToKRupees(
+                                      month['debit_total'],
                                     ),
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontSize: 10,
                                       color: Colors.grey,
                                     ),
@@ -183,15 +184,15 @@ class AllTransactionsScreen extends StatelessWidget {
                                 },
                               ),
                             ),
-                            leftTitles: AxisTitles(
+                            leftTitles: const AxisTitles(
                               sideTitles: SideTitles(showTitles: false),
                             ),
-                            rightTitles: AxisTitles(
+                            rightTitles: const AxisTitles(
                               sideTitles: SideTitles(showTitles: false),
                             ),
                           ),
                           borderData: FlBorderData(show: false),
-                          gridData: FlGridData(show: false),
+                          gridData: const FlGridData(show: false),
                         ),
                       ),
                     ),
@@ -201,10 +202,12 @@ class AllTransactionsScreen extends StatelessWidget {
             ),
             TabBar(
               isScrollable: false,
-              dividerColor: isDark ? TColors.dark : TColors.white,
-              indicatorColor: TColors.primary,
-              labelColor: TColors.primary,
-              indicator: KBlurryTabIndicatorDecoration(color: TColors.primary),
+              dividerColor: isDark ? AppColors.dark : AppColors.white,
+              indicatorColor: AppColors.primary,
+              labelColor: AppColors.primary,
+              indicator: const KBlurryTabIndicatorDecoration(
+                color: AppColors.primary,
+              ),
               indicatorSize: TabBarIndicatorSize.tab,
               padding: EdgeInsets.zero,
               labelPadding: EdgeInsets.zero,
@@ -216,14 +219,14 @@ class AllTransactionsScreen extends StatelessWidget {
                 context,
               ).textTheme.labelMedium!.copyWith(fontSize: 13),
               tabs: controller.tabs
-                  .map((tab) => Tab(text: tab["name"] as String))
+                  .map((tab) => Tab(text: tab['name'] as String))
                   .toList(),
             ),
             Expanded(
               child: TabBarView(
                 children: controller.tabs.map((label) {
                   return SingleChildScrollView(
-                    child: label["section"] as Widget,
+                    child: label['section'] as Widget,
                   );
                 }).toList(),
               ),

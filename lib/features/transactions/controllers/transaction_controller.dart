@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:koin/data/local/repositories/transaction_repository.dart';
 import 'package:koin/data/local/models/transaction_model.dart';
+import 'package:koin/data/local/repositories/transaction_repository.dart';
 
 class TransactionController extends GetxController {
   static TransactionController get instance => Get.find();

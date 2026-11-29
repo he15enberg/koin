@@ -1,136 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:koin/utils/constants/colors.dart';
 
-class THelperFunctions {
+class HelperFunctions {
+  HelperFunctions._();
+
+  static bool isDarkMode(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  /// Black on light theme, white on dark theme (or the reverse with [invert]).
   static Color getThemeModeColor({double opacity = 1, bool invert = false}) {
     final isDark = isDarkMode(Get.context!);
-    final effectiveDarkMode = invert ? !isDark : isDark;
-
-    return effectiveDarkMode
-        ? Colors.white.withAlpha((opacity * 255).toInt())
-        : Colors.black.withAlpha((opacity * 255).toInt());
+    final dark = invert ? !isDark : isDark;
+    return (dark ? Colors.white : Colors.black).withValues(alpha: opacity);
   }
 
-  static Color getPrimaryWithOpecity({double opacity = 1}) {
-    return TColors.primary.withAlpha((opacity * 255).toInt());
-  }
+  static Color getPrimaryWithOpacity({double opacity = 1}) =>
+      AppColors.primary.withValues(alpha: opacity);
 
-  static Color? getColor(String value) {
-    /// Define your product specific colors here and it will match the attribute colors and show specific 🟠🟡🟢🔵🟣🟤
+  static double screenHeight() => MediaQuery.of(Get.context!).size.height;
 
-    if (value == 'Green') {
-      return Colors.green;
-    } else if (value == 'Green') {
-      return Colors.green;
-    } else if (value == 'Red') {
-      return Colors.red;
-    } else if (value == 'Blue') {
-      return Colors.blue;
-    } else if (value == 'Pink') {
-      return Colors.pink;
-    } else if (value == 'Grey') {
-      return Colors.grey;
-    } else if (value == 'Purple') {
-      return Colors.purple;
-    } else if (value == 'Black') {
-      return Colors.black;
-    } else if (value == 'White') {
-      return Colors.white;
-    } else if (value == 'Yellow') {
-      return Colors.yellow;
-    } else if (value == 'Orange') {
-      return Colors.deepOrange;
-    } else if (value == 'Brown') {
-      return Colors.brown;
-    } else if (value == 'Dark Brown') {
-      return const Color.fromARGB(255, 63, 42, 35);
-    } else if (value == 'Sandal') {
-      return const Color.fromARGB(255, 219, 186, 175);
-    } else if (value == 'Teal') {
-      return Colors.teal;
-    } else if (value == 'Indigo') {
-      return Colors.indigo;
-    } else if (value == 'Magenta') {
-      return const Color.fromARGB(255, 155, 12, 12);
-    } else {
-      return null;
-    }
-  }
-
-  static void showSnackBar(String message) {
-    ScaffoldMessenger.of(
-      Get.context!,
-    ).showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  static void showAlert(String title, String message) {
-    showDialog(
-      context: Get.context!,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(title),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('OK'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  static void navigateToScreen(BuildContext context, Widget screen) {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
-  }
-
-  static String truncateText(String text, int maxLength) {
-    if (text.length <= maxLength) {
-      return text;
-    } else {
-      return '${text.substring(0, maxLength)}...';
-    }
-  }
-
-  static bool isDarkMode(BuildContext context) {
-    return Theme.of(context).brightness == Brightness.dark;
-  }
-
-  static Size screenSize() {
-    return MediaQuery.of(Get.context!).size;
-  }
-
-  static double screenHeight() {
-    return MediaQuery.of(Get.context!).size.height;
-  }
-
-  static double screenWidth() {
-    return MediaQuery.of(Get.context!).size.width;
-  }
-
-  static String getFormattedDate(
-    DateTime date, {
-    String format = 'dd MMM yyyy',
-  }) {
-    return DateFormat(format).format(date);
-  }
-
-  static List<T> removeDuplicates<T>(List<T> list) {
-    return list.toSet().toList();
-  }
-
-  static List<Widget> wrapWidgets(List<Widget> widgets, int rowSize) {
-    final wrappedList = <Widget>[];
-    for (var i = 0; i < widgets.length; i += rowSize) {
-      final rowChildren = widgets.sublist(
-        i,
-        i + rowSize > widgets.length ? widgets.length : i + rowSize,
-      );
-      wrappedList.add(Row(children: rowChildren));
-    }
-    return wrappedList;
-  }
+  static double screenWidth() => MediaQuery.of(Get.context!).size.width;
 }

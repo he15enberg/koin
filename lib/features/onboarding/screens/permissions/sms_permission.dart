@@ -4,10 +4,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:koin/common/widgets/chips/simple_icon_text_chip.dart';
 import 'package:koin/common/widgets/images/onboarding_image.dart';
 import 'package:koin/features/onboarding/controllers/permissions_controller.dart';
-import 'package:koin/features/onboarding/screens/permissions/location_permission.dart';
-import 'package:koin/features/onboarding/screens/permissions/notification_permission.dart';
 import 'package:koin/features/onboarding/screens/permissions/widgets/permission_page.dart';
-import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/constants/image_strings.dart';
 
 class SmsPermissionScreen extends StatelessWidget {
@@ -19,17 +16,17 @@ class SmsPermissionScreen extends StatelessWidget {
     return Scaffold(
       body: KPermissionPage(
         icon: Iconsax.sms_tracking,
-        title: "SMS Permission",
+        title: 'SMS Permission',
         description:
-            "This helps us process your transactional SMS into your spends & bill reminders",
+            'This helps us process your transactional SMS into your spends & bill reminders',
         chips: const [
-          KSimpleIconTextChip(icon: Iconsax.password_check, text: "No OTP"),
-          KSimpleIconTextChip(icon: Iconsax.user_tag, text: "No personal SMS"),
+          KSimpleIconTextChip(icon: Iconsax.password_check, text: 'No OTP'),
+          KSimpleIconTextChip(icon: Iconsax.user_tag, text: 'No personal SMS'),
         ],
-        image: const KOnboadingImage(image: TImages.onBoardingImage6),
-        highlightMessage: "Backup and Restore",
-        onTap: () => permissionController.requestSmsAndContactPermissions(),
-        buttonText: "Grant SMS permission",
+        image: const KOnboardingImage(image: AppImages.onBoardingImage6),
+        highlightMessage: 'Backup and Restore',
+        onTap: () => permissionController.requestSmsPermission(),
+        buttonText: 'Grant SMS permission',
       ),
     );
   }

@@ -19,19 +19,19 @@ class KSimpleCircularIconButton extends StatelessWidget {
   final Color? iconColor;
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
     return Container(
       padding: EdgeInsets.all(padding),
       decoration: BoxDecoration(
         color:
             backgroundColor ??
-            (isDark ? const Color.fromARGB(255, 36, 36, 36) : TColors.grey),
+            (isDark ? const Color.fromARGB(255, 36, 36, 36) : AppColors.grey),
         shape: BoxShape.circle,
       ),
       child: Icon(
         icon,
         size: iconsize,
-        color: iconColor ?? (isDark ? TColors.white : TColors.dark),
+        color: iconColor ?? (isDark ? AppColors.white : AppColors.dark),
       ),
     );
   }

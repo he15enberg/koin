@@ -4,7 +4,7 @@ import 'package:get/get_utils/get_utils.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/features/transactions/controllers/all_transactions_controller.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class KCategoriesSection extends StatelessWidget {
@@ -18,14 +18,14 @@ class KCategoriesSection extends StatelessWidget {
       0,
       (sum, list) => sum + list.length,
     );
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return SingleChildScrollView(
       child: Column(
         children: [
           Container(
-            height: THelperFunctions.screenHeight() * 0.25,
-            padding: EdgeInsets.symmetric(horizontal: 15),
+            height: HelperFunctions.screenHeight() * 0.25,
+            padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Row(
               children: [
                 // Pie Chart
@@ -35,13 +35,9 @@ class KCategoriesSection extends StatelessWidget {
                     PieChartData(
                       sections: categoriesData.entries.map((entry) {
                         final count = entry.value.length;
-                        final percent = (count / total * 100);
-
                         return PieChartSectionData(
                           value: count.toDouble(),
-                          color: KFormatters.getCategoryInfo(
-                            entry.key,
-                          )["color"],
+                          color: Formatters.getCategoryInfo(entry.key)['color'],
                           radius: 30,
                           showTitle: false,
                         );
@@ -62,7 +58,7 @@ class KCategoriesSection extends StatelessWidget {
                     children: categoriesData.entries.map((entry) {
                       final count = entry.value.length;
                       final percent = (count / total * 100).toStringAsFixed(1);
-                      final categoryInfo = KFormatters.getCategoryInfo(
+                      final categoryInfo = Formatters.getCategoryInfo(
                         entry.key,
                       );
                       return Row(
@@ -71,7 +67,7 @@ class KCategoriesSection extends StatelessWidget {
                             width: 12,
                             height: 12,
                             decoration: BoxDecoration(
-                              color: categoryInfo["color"],
+                              color: categoryInfo['color'],
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -94,25 +90,28 @@ class KCategoriesSection extends StatelessWidget {
           ),
           ListView.builder(
             shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             itemCount: categoriesData.length,
             itemBuilder: (context, index) {
               final entry = categoriesData.entries.elementAt(index);
               final count = entry.value.length;
               final name = entry.key.isNotEmpty
                   ? entry.key.capitalize
-                  : "Unknown";
+                  : 'Unknown';
               final totalAmount = entry.value.fold<double>(
                 0,
                 (sum, txn) => sum + txn.amount,
               );
               return Container(
-                margin: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
-                  color: isDark ? TColors.dark : Colors.white,
+                  color: isDark ? AppColors.dark : Colors.white,
                   border: Border.all(
-                    color: isDark ? TColors.darkestGrey : TColors.grey,
+                    color: isDark ? AppColors.darkestGrey : AppColors.grey,
                   ),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -122,10 +121,10 @@ class KCategoriesSection extends StatelessWidget {
                     KSimpleCircularIconButton(
                       iconsize: 20,
                       padding: 7,
-                      backgroundColor: KFormatters.getCategoryInfo(
+                      backgroundColor: Formatters.getCategoryInfo(
                         entry.key,
-                      )["color"],
-                      icon: KFormatters.getCategoryInfo(entry.key)["icon"],
+                      )['color'],
+                      icon: Formatters.getCategoryInfo(entry.key)['icon'],
                       iconColor: Colors.white,
                     ),
                     Column(
@@ -136,23 +135,23 @@ class KCategoriesSection extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                         Text(
-                          "${count} spends",
+                          '$count spends',
                           style: Theme.of(context).textTheme.labelMedium,
                         ),
                       ],
                     ),
-                    Spacer(),
+                    const Spacer(),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          KFormatters.formatToRupees(totalAmount),
+                          Formatters.formatToRupees(totalAmount),
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                         Text(
-                          "Set Budget >",
+                          'Set Budget >',
                           style: Theme.of(context).textTheme.labelMedium!
-                              .copyWith(color: TColors.success),
+                              .copyWith(color: AppColors.success),
                         ),
                       ],
                     ),

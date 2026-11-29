@@ -1,10 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:koin/data/local/repositories/settings_repository.dart';
 import 'package:koin/features/onboarding/screens/personal_info/personal_info.dart';
 
-class OnBoardingController extends GetxController {
-  static OnBoardingController get instance => Get.find();
+class OnboardingController extends GetxController {
+  static OnboardingController get instance => Get.find();
 
   final pageController = PageController();
   Rx<int> currentPageIndex = 0.obs;
@@ -25,7 +27,7 @@ class OnBoardingController extends GetxController {
       });
 
       await SettingsRepository.instance.save();
-      Get.offAll(() => const PersonaInfoScreen());
+      unawaited(Get.offAll(() => const PersonalInfoScreen()));
     } else {
       int next = currentPageIndex.value + 1;
       pageController.jumpToPage(next);

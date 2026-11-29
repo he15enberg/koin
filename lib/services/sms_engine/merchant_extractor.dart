@@ -38,7 +38,9 @@ class MerchantExtractor {
     for (final extractor in extractors) {
       final merchantName = extractor(body, smsType);
       if (merchantName.isNotEmpty &&
-          !_kGarbageMerchantTokens.contains(merchantName.trim().toLowerCase())) {
+          !_kGarbageMerchantTokens.contains(
+            merchantName.trim().toLowerCase(),
+          )) {
         return _cleanMerchantName(merchantName);
       }
     }

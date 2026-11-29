@@ -12,48 +12,48 @@ import 'widget_themes/switch_theme.dart';
 import 'widget_themes/text_field_theme.dart';
 import 'widget_themes/text_theme.dart';
 
-class TAppTheme {
-  TAppTheme._();
+class AppTheme {
+  AppTheme._();
 
   static ThemeData lightTheme = ThemeData(
     textSelectionTheme: const TextSelectionThemeData(
-      cursorColor: TColors.primary,
+      cursorColor: AppColors.primary,
     ),
-    switchTheme: TSwitchTheme.lightSwitchTheme,
+    switchTheme: KSwitchTheme.lightSwitchTheme,
     useMaterial3: true,
-    fontFamily: KAppConstants.kfontFamily,
-    disabledColor: TColors.grey,
+    fontFamily: AppConstants.fontFamily,
+    disabledColor: AppColors.grey,
     brightness: Brightness.light,
-    primaryColor: TColors.primary,
-    textTheme: TTextTheme.lightTextTheme,
-    chipTheme: TChipTheme.lightChipTheme,
-    scaffoldBackgroundColor: TColors.white,
-    appBarTheme: TAppBarTheme.lightAppBarTheme,
-    checkboxTheme: TCheckboxTheme.lightCheckboxTheme,
-    bottomSheetTheme: TBottomSheetTheme.lightBottomSheetTheme,
-    elevatedButtonTheme: TElevatedButtonTheme.lightElevatedButtonTheme,
-    outlinedButtonTheme: TOutlinedButtonTheme.lightOutlinedButtonTheme,
-    inputDecorationTheme: TTextFormFieldTheme.lightInputDecorationTheme,
+    primaryColor: AppColors.primary,
+    textTheme: KTextTheme.lightTextTheme,
+    chipTheme: KChipTheme.lightChipTheme,
+    scaffoldBackgroundColor: AppColors.white,
+    appBarTheme: KAppBarTheme.lightAppBarTheme,
+    checkboxTheme: KCheckboxTheme.lightCheckboxTheme,
+    bottomSheetTheme: KBottomSheetTheme.lightBottomSheetTheme,
+    elevatedButtonTheme: KElevatedButtonTheme.lightElevatedButtonTheme,
+    outlinedButtonTheme: KOutlinedButtonTheme.lightOutlinedButtonTheme,
+    inputDecorationTheme: KTextFieldTheme.lightInputDecorationTheme,
   );
 
   static ThemeData darkTheme = ThemeData(
     textSelectionTheme: const TextSelectionThemeData(
-      cursorColor: TColors.primary,
+      cursorColor: AppColors.primary,
     ),
-    switchTheme: TSwitchTheme.darkSwitchTheme,
+    switchTheme: KSwitchTheme.darkSwitchTheme,
     useMaterial3: true,
-    fontFamily: KAppConstants.kfontFamily,
-    disabledColor: TColors.grey,
+    fontFamily: AppConstants.fontFamily,
+    disabledColor: AppColors.grey,
     brightness: Brightness.dark,
-    primaryColor: TColors.primary,
-    textTheme: TTextTheme.darkTextTheme,
-    chipTheme: TChipTheme.darkChipTheme,
-    scaffoldBackgroundColor: TColors.black,
-    appBarTheme: TAppBarTheme.darkAppBarTheme,
-    checkboxTheme: TCheckboxTheme.darkCheckboxTheme,
-    bottomSheetTheme: TBottomSheetTheme.darkBottomSheetTheme,
-    elevatedButtonTheme: TElevatedButtonTheme.darkElevatedButtonTheme,
-    outlinedButtonTheme: TOutlinedButtonTheme.darkOutlinedButtonTheme,
-    inputDecorationTheme: TTextFormFieldTheme.darkInputDecorationTheme,
+    primaryColor: AppColors.primary,
+    textTheme: KTextTheme.darkTextTheme,
+    chipTheme: KChipTheme.darkChipTheme,
+    scaffoldBackgroundColor: AppColors.black,
+    appBarTheme: KAppBarTheme.darkAppBarTheme,
+    checkboxTheme: KCheckboxTheme.darkCheckboxTheme,
+    bottomSheetTheme: KBottomSheetTheme.darkBottomSheetTheme,
+    elevatedButtonTheme: KElevatedButtonTheme.darkElevatedButtonTheme,
+    outlinedButtonTheme: KOutlinedButtonTheme.darkOutlinedButtonTheme,
+    inputDecorationTheme: KTextFieldTheme.darkInputDecorationTheme,
   );
 }

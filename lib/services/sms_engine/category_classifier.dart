@@ -9,7 +9,13 @@ import 'package:koin/services/sms_engine/sms_transaction_model.dart';
 final RegExp _kPersonNamePattern = RegExp(
   r'^[A-Z][a-zA-Z]*(?:\s[A-Z][a-zA-Z]*){1,3}$',
 );
-const Set<String> _kPersonNameExcluded = {'Unknown', 'Debit', 'Credit', 'Ref', 'Rs'};
+const Set<String> _kPersonNameExcluded = {
+  'Unknown',
+  'Debit',
+  'Credit',
+  'Ref',
+  'Rs',
+};
 
 class CategoryClassifier {
   static const List<String> spendCategories = [
@@ -253,7 +259,7 @@ class CategoryClassifier {
       'redbus',
       'transport',
     ],
-    "other": [],
+    'other': [],
   };
 
   static const Map<String, List<String>> _creditKeywords = {
@@ -379,7 +385,9 @@ class CategoryClassifier {
       final categoryKeywords = entry.value;
 
       for (final keyword in categoryKeywords) {
-        final regex = RegExp(r'\b' + RegExp.escape(keyword.toLowerCase()) + r'\w*');
+        final regex = RegExp(
+          r'\b' + RegExp.escape(keyword.toLowerCase()) + r'\w*',
+        );
         if (regex.hasMatch(lowerMerchantName)) {
           return category;
         }

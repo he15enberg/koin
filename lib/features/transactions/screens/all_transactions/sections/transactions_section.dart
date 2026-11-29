@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:koin/features/transactions/controllers/all_transactions_controller.dart';
-import 'package:koin/features/transactions/controllers/transaction_controller.dart';
 import 'package:koin/common/widgets/transaction/circular_budget_bar.dart';
 import 'package:koin/common/widgets/transaction/transactions_listview.dart';
-import 'package:koin/utils/constants/sizes.dart';
+import 'package:koin/features/transactions/controllers/all_transactions_controller.dart';
 
 class KTransactionsSection extends StatelessWidget {
   const KTransactionsSection({super.key});
@@ -15,9 +13,9 @@ class KTransactionsSection extends StatelessWidget {
 
     return Column(
       children: [
-        SizedBox(height: 15),
-        KCircularBudgetProgress(),
-        SizedBox(height: 15),
+        const SizedBox(height: 15),
+        const KCircularBudgetProgress(),
+        const SizedBox(height: 15),
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -29,7 +27,7 @@ class KTransactionsSection extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 15),
+        const SizedBox(height: 15),
       ],
     );
   }

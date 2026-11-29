@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:koin/common/widgets/appbar/screen_appbar.dart';
-import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/constants/sizes.dart';
 import 'package:koin/services/sms_engine/bank_directory.dart';
+import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class BankListScreen extends StatelessWidget {
+  const BankListScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return Scaffold(
-      appBar: KScreenAppBar(text: 'All Banks'),
+      appBar: const KScreenAppBar(text: 'All Banks'),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -23,10 +24,10 @@ class BankListScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelMedium,
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             ListView.builder(
               shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               itemCount: bankInfoList.length,
               itemBuilder: (context, index) {
                 final bank = bankInfoList[index];
@@ -39,7 +40,7 @@ class BankListScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
-                        color: isDark ? TColors.darkerGrey : TColors.grey,
+                        color: isDark ? AppColors.darkerGrey : AppColors.grey,
                       ),
                     ),
                   ),
@@ -47,7 +48,7 @@ class BankListScreen extends StatelessWidget {
                     spacing: 7.5,
                     children: [
                       Container(
-                        padding: EdgeInsets.all(1),
+                        padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
                           color: bank.lightColor,
                           borderRadius: BorderRadius.circular(5),
@@ -67,12 +68,16 @@ class BankListScreen extends StatelessWidget {
                             Text(
                               bank.code,
                               style: Theme.of(context).textTheme.bodyMedium!
-                                  .copyWith(color: TColors.darkGrey),
+                                  .copyWith(color: AppColors.darkGrey),
                             ),
                           ],
                         ),
                       ),
-                      Icon(Iconsax.edit, size: 20, color: TColors.darkGrey),
+                      const Icon(
+                        Iconsax.edit,
+                        size: 20,
+                        color: AppColors.darkGrey,
+                      ),
                     ],
                   ),
                 );

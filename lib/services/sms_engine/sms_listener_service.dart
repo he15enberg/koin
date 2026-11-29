@@ -1,11 +1,11 @@
 // services/sms_listener_service.dart
 import 'package:easy_sms_receiver/easy_sms_receiver.dart';
-import 'package:koin/services/sms_engine/background_sms_service.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:koin/data/local/repositories/transaction_repository.dart';
-import 'package:koin/services/sms_engine/sms_transaction_model.dart';
 import 'package:koin/services/sms_engine/bank_directory.dart';
 import 'package:koin/services/sms_engine/sms_parser.dart';
+import 'package:koin/services/sms_engine/sms_transaction_model.dart';
+import 'package:koin/utils/logging/logger.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class SmsListenerService {
   static final EasySmsReceiver _receiver = EasySmsReceiver.instance;
@@ -14,13 +14,13 @@ class SmsListenerService {
   static Future<bool> initialize() async {
     try {
       if (_isListening) {
-        print('SMS listener already active');
+        AppLogger.debug('SMS listener already active');
         return true;
       }
 
       final permissionStatus = await Permission.sms.request();
       if (!permissionStatus.isGranted) {
-        print('SMS permission denied');
+        AppLogger.error('SMS permission denied');
         return false;
       }
 
@@ -31,10 +31,10 @@ class SmsListenerService {
       );
 
       _isListening = true;
-      print('SMS listener initialized successfully');
+      AppLogger.debug('SMS listener initialized successfully');
       return true;
     } catch (e) {
-      print('Error initializing SMS listener: $e');
+      AppLogger.error('Error initializing SMS listener: $e');
       return false;
     }
   }
@@ -52,11 +52,11 @@ class SmsListenerService {
           await TransactionRepository.instance.saveTransaction(
             SmsTransactionModel.toTransactionModel(transaction),
           );
-          print('Transaction saved: ${transaction.merchantName}');
+          AppLogger.debug('Transaction saved: ${transaction.merchantName}');
         }
       }
     } catch (e) {
-      print('Error processing SMS: $e');
+      AppLogger.error('Error processing SMS: $e');
     }
   }
 

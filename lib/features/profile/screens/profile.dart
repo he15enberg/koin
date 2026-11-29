@@ -1,54 +1,58 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
+import 'package:koin/common/screens/bank_list_screen.dart';
 import 'package:koin/common/widgets/dummy_screen.dart';
 import 'package:koin/features/profile/controllers/profile_controller.dart';
-import 'package:koin/common/screens/bank_list_screen.dart';
 import 'package:koin/features/profile/screens/preferences/preferences.dart';
 import 'package:koin/features/profile/screens/widgets/profile_box.dart';
 import 'package:koin/features/profile/screens/widgets/settings_listview.dart';
-import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/constants/image_strings.dart';
 import 'package:koin/utils/constants/sizes.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 final expenseTrackingSettings = [
   {
-    "name": "Preferences",
-    "icon": Iconsax.setting_2,
-    "widget": PreferencesScreen(),
-  },
-  {"name": "Weekly Summary", "icon": Iconsax.chart, "widget": DummyScreen()},
-  {
-    "name": "Export Statement",
-    "icon": Iconsax.export_2,
-    "widget": DummyScreen(),
+    'name': 'Preferences',
+    'icon': Iconsax.setting_2,
+    'widget': const PreferencesScreen(),
   },
   {
-    "name": "Report Undetected SMS",
-    "icon": Iconsax.sms_edit,
-    "widget": DummyScreen(),
+    'name': 'Weekly Summary',
+    'icon': Iconsax.chart,
+    'widget': const DummyScreen(),
   },
-  {"name": "Banks Available", "icon": Iconsax.bank, "widget": BankListScreen()},
+  {
+    'name': 'Export Statement',
+    'icon': Iconsax.export_2,
+    'widget': const DummyScreen(),
+  },
+  {
+    'name': 'Report Undetected SMS',
+    'icon': Iconsax.sms_edit,
+    'widget': const DummyScreen(),
+  },
+  {
+    'name': 'Banks Available',
+    'icon': Iconsax.bank,
+    'widget': const BankListScreen(),
+  },
 
   {
-    "name": "Help and FAQs",
-    "icon": Iconsax.message_question,
-    "widget": DummyScreen(),
+    'name': 'Help and FAQs',
+    'icon': Iconsax.message_question,
+    'widget': const DummyScreen(),
   },
 ];
 
 const generalSettings = [
-  {"name": "Theme", "icon": Iconsax.moon, "widget": DummyScreen()},
-  {"name": "Rate Us", "icon": Iconsax.star, "widget": DummyScreen()},
+  {'name': 'Theme', 'icon': Iconsax.moon, 'widget': DummyScreen()},
+  {'name': 'Rate Us', 'icon': Iconsax.star, 'widget': DummyScreen()},
   {
-    "name": "Invite Friends & Family",
-    "icon": Iconsax.user_add,
-    "widget": DummyScreen(),
+    'name': 'Invite Friends & Family',
+    'icon': Iconsax.user_add,
+    'widget': DummyScreen(),
   },
-  {"name": "Logout", "icon": Iconsax.logout, "widget": DummyScreen()},
-  {"name": "About Koin", "icon": Iconsax.info_circle, "widget": DummyScreen()},
+  {'name': 'Logout', 'icon': Iconsax.logout, 'widget': DummyScreen()},
+  {'name': 'About Koin', 'icon': Iconsax.info_circle, 'widget': DummyScreen()},
 ];
 
 class ProfileScreen extends StatelessWidget {
@@ -56,14 +60,14 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
     final profileController = ProfileController.instance;
 
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: TSizes.defaultSpace * 2,
+          padding: const EdgeInsets.symmetric(
+            vertical: AppSizes.defaultSpace * 2,
             horizontal: 15,
           ),
           child: Column(
@@ -71,7 +75,7 @@ class ProfileScreen extends StatelessWidget {
             children: [
               /// Header
               Text(
-                "Profile",
+                'Profile',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
 
@@ -80,24 +84,21 @@ class ProfileScreen extends StatelessWidget {
 
               /// Expense Tracking Section
               Text(
-                "Expense Tracking",
+                'Expense Tracking',
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
-              KSettingsListViewBuilder(
+              KSettingsListView(
                 settings: expenseTrackingSettings,
                 isDark: isDark,
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
 
               /// General Settings Section
               Text(
-                "General Settings",
+                'General Settings',
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
-              KSettingsListViewBuilder(
-                settings: generalSettings,
-                isDark: isDark,
-              ),
+              KSettingsListView(settings: generalSettings, isDark: isDark),
             ],
           ),
         ),

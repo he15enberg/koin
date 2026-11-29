@@ -7,41 +7,39 @@ import 'package:koin/common/widgets/icons/circular_icon.dart';
 import 'package:koin/features/onboarding/controllers/personal_info_controller.dart';
 import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/constants/sizes.dart';
-import 'package:koin/utils/device/device_utility.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 import 'package:koin/utils/validators/validation.dart';
 
-class PersonaInfoScreen extends StatelessWidget {
-  const PersonaInfoScreen({super.key});
+class PersonalInfoScreen extends StatelessWidget {
+  const PersonalInfoScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(PersonaInfoController());
-    final isDark = THelperFunctions.isDarkMode(context);
+    final controller = Get.put(PersonalInfoController());
     return Scaffold(
       body: SingleChildScrollView(
         child: Form(
           key: controller.formKey,
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: TSizes.defaultSpace * 1.25,
-              vertical: TSizes.defaultSpace * 2,
+              horizontal: AppSizes.defaultSpace * 1.25,
+              vertical: AppSizes.defaultSpace * 2,
             ),
             child: Column(
               children: [
-                SizedBox(height: TSizes.spaceBtwSections),
+                const SizedBox(height: AppSizes.spaceBtwSections),
 
                 ShaderMask(
                   shaderCallback: (bounds) {
-                    return LinearGradient(
-                      colors: [TColors.primary, TColors.accent],
+                    return const LinearGradient(
+                      colors: [AppColors.primary, AppColors.accent],
                     ).createShader(
                       Rect.fromLTWH(0, 0, bounds.width, bounds.height),
                     );
                   },
                   blendMode: BlendMode.srcIn,
                   child: Text(
-                    "koin",
+                    'koin',
                     style: Theme.of(
                       context,
                     ).textTheme.headlineLarge!.copyWith(fontSize: 80),
@@ -49,10 +47,10 @@ class PersonaInfoScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "Know your money",
+                  'Know your money',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                const SizedBox(height: TSizes.spaceBtwSections * 2),
+                const SizedBox(height: AppSizes.spaceBtwSections * 2),
                 Row(
                   children: [
                     Obx(() {
@@ -62,13 +60,13 @@ class PersonaInfoScreen extends StatelessWidget {
                         child: KProfileImage(image: image),
                       );
                     }),
-                    SizedBox(width: 15),
+                    const SizedBox(width: 15),
                     Expanded(
                       child: Text.rich(
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: "login to ",
+                              text: 'login to ',
                               style: Theme.of(
                                 context,
                               ).textTheme.titleSmall!.copyWith(fontSize: 22),
@@ -78,7 +76,7 @@ class PersonaInfoScreen extends StatelessWidget {
                               style: Theme.of(context).textTheme.titleSmall!
                                   .copyWith(
                                     fontSize: 22,
-                                    color: TColors.primary,
+                                    color: AppColors.primary,
                                   ),
                             ),
                           ],
@@ -88,24 +86,24 @@ class PersonaInfoScreen extends StatelessWidget {
                   ],
                 ),
                 //Email
-                SizedBox(height: TSizes.spaceBtwSections),
+                const SizedBox(height: AppSizes.spaceBtwSections),
                 TextFormField(
                   controller: controller.usernameController,
                   validator: (value) =>
-                      TValidator.validateEmptyText("Name", value),
+                      Validators.validateEmptyText('Name', value),
                   decoration: const InputDecoration(
                     prefixIcon: Icon(Iconsax.user_edit),
-                    labelText: "Name",
+                    labelText: 'Name',
                   ),
                 ),
-                SizedBox(height: TSizes.spaceBtwInputFields),
+                const SizedBox(height: AppSizes.spaceBtwInputFields),
 
                 TextFormField(
                   controller: controller.phoneNumberController,
-                  validator: (value) => TValidator.validatePhoneNumber(value),
+                  validator: (value) => Validators.validatePhoneNumber(value),
                   decoration: const InputDecoration(
                     prefixIcon: Icon(Iconsax.call),
-                    labelText: "Phone Number",
+                    labelText: 'Phone Number',
                   ),
                 ),
 
@@ -114,7 +112,7 @@ class PersonaInfoScreen extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: controller.submit,
-                    child: const Text("Get Started"),
+                    child: const Text('Get Started'),
                   ),
                 ),
                 const SizedBox(height: 15),
@@ -122,7 +120,7 @@ class PersonaInfoScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 5.0),
                   child: Text(
-                    "New account will be created for a new number.",
+                    'New account will be created for a new number.',
                     style: Theme.of(context).textTheme.labelMedium,
                     textAlign: TextAlign.center,
                   ),
@@ -143,14 +141,12 @@ class KProfileImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
-
     return DottedBorder(
       options: RoundedRectDottedBorderOptions(
-        radius: Radius.circular(10),
+        radius: const Radius.circular(10),
         dashPattern: [10, 5],
         strokeWidth: 2,
-        color: THelperFunctions.getThemeModeColor(opacity: 0.25),
+        color: HelperFunctions.getThemeModeColor(opacity: 0.25),
       ),
       child: Container(
         height: 100,
@@ -159,7 +155,7 @@ class KProfileImage extends StatelessWidget {
         child: image != null
             ? Image.file(image!, fit: BoxFit.cover)
             : Center(
-                child: Container(
+                child: SizedBox(
                   height: 40,
                   width: 45,
                   // color: Colors.red,
@@ -168,16 +164,14 @@ class KProfileImage extends StatelessWidget {
                       Icon(
                         Iconsax.gallery,
                         size: 30,
-                        color: THelperFunctions.getThemeModeColor(
-                          opacity: 0.75,
-                        ),
+                        color: HelperFunctions.getThemeModeColor(opacity: 0.75),
                       ),
-                      Positioned(
+                      const Positioned(
                         bottom: 0,
                         right: 0,
                         child: KCircularIcon(
                           icon: Iconsax.add,
-                          backgroundColor: TColors.primary,
+                          backgroundColor: AppColors.primary,
                           iconColor: Colors.white,
                           size: 25,
                           iconSize: 20,

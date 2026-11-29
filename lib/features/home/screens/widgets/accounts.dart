@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/common/screens/bank_list_screen.dart';
+import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class KAccounts extends StatelessWidget {
@@ -11,11 +11,13 @@ class KAccounts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? TColors.dark : const Color.fromARGB(255, 250, 250, 250),
+        color: isDark
+            ? AppColors.dark
+            : const Color.fromARGB(255, 250, 250, 250),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -26,10 +28,10 @@ class KAccounts extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Accounts",
+                  'Accounts',
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: THelperFunctions.getThemeModeColor(),
+                    color: HelperFunctions.getThemeModeColor(),
                   ),
                 ),
               ],
@@ -44,7 +46,9 @@ class KAccounts extends StatelessWidget {
                 return GestureDetector(
                   onTap: () => Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => BankListScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const BankListScreen(),
+                    ),
                   ),
                   child: Container(
                     width: 275,
@@ -65,14 +69,14 @@ class KAccounts extends StatelessWidget {
                         Expanded(
                           flex: 2,
                           child: Container(
-                            padding: EdgeInsets.all(15),
+                            padding: const EdgeInsets.all(15),
                             decoration: BoxDecoration(
                               color: isDark
-                                  ? Color(
+                                  ? const Color(
                                       0xFFF6B1B4,
                                     ).withAlpha((0.75 * 255).toInt())
-                                  : Color(0xFFF6B1B4),
-                              borderRadius: BorderRadius.horizontal(
+                                  : const Color(0xFFF6B1B4),
+                              borderRadius: const BorderRadius.horizontal(
                                 left: Radius.circular(10),
                               ),
                             ),
@@ -80,13 +84,13 @@ class KAccounts extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Image.asset("assets/logos/HDFC Bank.png"),
+                                Image.asset('assets/logos/HDFC Bank.png'),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
 
                                   children: [
                                     Text(
-                                      "HDFC",
+                                      'HDFC',
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelLarge!
@@ -96,7 +100,7 @@ class KAccounts extends StatelessWidget {
                                           ),
                                     ),
                                     Text(
-                                      "xx5594",
+                                      'xx5594',
                                       style: Theme.of(
                                         context,
                                       ).textTheme.labelMedium,
@@ -111,7 +115,7 @@ class KAccounts extends StatelessWidget {
                           flex: 3,
 
                           child: Container(
-                            padding: EdgeInsets.all(15),
+                            padding: const EdgeInsets.all(15),
 
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +127,7 @@ class KAccounts extends StatelessWidget {
                                   spacing: 5,
                                   children: [
                                     Text(
-                                      KFormatters.formatToRupees(45689),
+                                      Formatters.formatToRupees(45689),
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelLarge!
@@ -132,7 +136,7 @@ class KAccounts extends StatelessWidget {
                                             fontSize: 14,
                                           ),
                                     ),
-                                    KSimpleCircularIconButton(
+                                    const KSimpleCircularIconButton(
                                       icon: Icons.arrow_outward,
 
                                       iconsize: 20,
@@ -143,7 +147,7 @@ class KAccounts extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      "12:42 am . 30, Jun",
+                                      '12:42 am . 30, Jun',
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelMedium!
@@ -153,8 +157,8 @@ class KAccounts extends StatelessWidget {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       spacing: 2.5,
                                       children: [
-                                        Icon(Iconsax.wallet_3, size: 20),
-                                        Text(KFormatters.formatToRupees(45689)),
+                                        const Icon(Iconsax.wallet_3, size: 20),
+                                        Text(Formatters.formatToRupees(45689)),
                                       ],
                                     ),
                                   ],
@@ -170,7 +174,7 @@ class KAccounts extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: 15),
+          const SizedBox(height: 15),
         ],
       ),
     );

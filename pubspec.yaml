@@ -1,5 +1,5 @@
 name: koin
-description: "A new Flutter project."
+description: "Koin: a private, on-device expense tracker that reads bank SMS."
 
 publish_to: "none"
 
@@ -11,11 +11,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
   get: ^4.7.2
   url_launcher: ^6.3.2
   intl: ^0.20.2
-  http: ^1.4.0
   logger: ^2.6.0
   flutter_native_splash: ^2.4.6
   smooth_page_indicator: ^1.2.1
@@ -27,20 +25,17 @@ dependencies:
   path: ^1.9.0
   path_provider: ^2.1.5
   flutter_sms_inbox: ^1.0.2
-  flutter_contacts: ^1.1.9+2
   shimmer: ^3.0.0
   dashed_circular_progress_bar: ^0.0.6
-  another_telephony: ^0.4.1
   flutter_background_service: ^5.1.0
   easy_sms_receiver: ^0.0.2
-  animated_expand: ^1.0.2
   fl_chart: ^1.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

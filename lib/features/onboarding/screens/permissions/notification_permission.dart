@@ -3,9 +3,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:koin/common/widgets/chips/simple_icon_text_chip.dart';
 import 'package:koin/common/widgets/images/onboarding_image.dart';
 import 'package:koin/features/onboarding/controllers/permissions_controller.dart';
-import 'package:koin/features/onboarding/screens/permissions/location_permission.dart';
 import 'package:koin/features/onboarding/screens/permissions/widgets/permission_page.dart';
-import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/constants/image_strings.dart';
 
 class NotificationPermissionScreen extends StatelessWidget {
@@ -18,24 +16,24 @@ class NotificationPermissionScreen extends StatelessWidget {
     return Scaffold(
       body: KPermissionPage(
         icon: Iconsax.notification,
-        title: "Notification Permission",
+        title: 'Notification Permission',
         description:
-            "Enable alerts to get bill reminders, budget insights & real-time updates",
+            'Enable alerts to get bill reminders, budget insights & real-time updates',
         chips: const [
           KSimpleIconTextChip(
             icon: Iconsax.notification_status,
-            text: "No spam",
+            text: 'No spam',
           ),
           KSimpleIconTextChip(
             icon: Iconsax.timer_1,
-            text: "Only timely alerts",
+            text: 'Only timely alerts',
           ),
         ],
-        image: const KOnboadingImage(image: TImages.onBoardingImage4),
-        highlightMessage: "Smart Notifications",
+        image: const KOnboardingImage(image: AppImages.onBoardingImage4),
+        highlightMessage: 'Smart Notifications',
         onTap: () => permissionController.requestNotificationPermission(),
 
-        buttonText: "Grant Notification permission",
+        buttonText: 'Grant Notification permission',
       ),
     );
   }

@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:koin/common/widgets/chips/simple_icon_text_chip.dart';
 import 'package:koin/common/widgets/icons/circular_icon.dart';
-import 'package:koin/common/widgets/images/onboarding_image.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/constants/image_strings.dart';
 import 'package:koin/utils/constants/sizes.dart';
 
 class KPermissionPage extends StatelessWidget {
@@ -32,9 +28,9 @@ class KPermissionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: TSizes.defaultSpace * 2,
-        horizontal: TSizes.defaultSpace * 1.25,
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSizes.defaultSpace * 2,
+        horizontal: AppSizes.defaultSpace * 1.25,
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -71,16 +67,20 @@ class KPermissionPage extends StatelessWidget {
                 height: 17.5,
                 width: 17.5,
                 decoration: BoxDecoration(
-                  color: TColors.success.withAlpha((0.25 * 255).toInt()),
+                  color: AppColors.success.withAlpha((0.25 * 255).toInt()),
                   borderRadius: BorderRadius.circular(3),
                 ),
-                child: Icon(Icons.check, size: 12.5, color: TColors.success),
+                child: const Icon(
+                  Icons.check,
+                  size: 12.5,
+                  color: AppColors.success,
+                ),
               ),
               const SizedBox(width: 5),
               Text(
                 highlightMessage,
                 style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                  color: TColors.success.withAlpha((0.6 * 255).toInt()),
+                  color: AppColors.success.withAlpha((0.6 * 255).toInt()),
                 ),
               ),
             ],
@@ -94,25 +94,25 @@ class KPermissionPage extends StatelessWidget {
             TextSpan(
               children: [
                 TextSpan(
-                  text: "By giving us permission you agree to ",
+                  text: 'By giving us permission you agree to ',
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
                 TextSpan(
                   text: "koin's terms of use",
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: TColors.success.withAlpha((0.6 * 255).toInt()),
+                    color: AppColors.success.withAlpha((0.6 * 255).toInt()),
                   ),
                 ),
                 TextSpan(
-                  text: " and ",
+                  text: ' and ',
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
                 TextSpan(
-                  text: "privacy policy",
+                  text: 'privacy policy',
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: TColors.success.withAlpha((0.6 * 255).toInt()),
+                    color: AppColors.success.withAlpha((0.6 * 255).toInt()),
                   ),
                 ),
               ],

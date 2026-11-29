@@ -6,7 +6,7 @@ import 'package:koin/features/home/controllers/home_controller.dart';
 import 'package:koin/features/transactions/controllers/transaction_controller.dart';
 import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/constants/sizes.dart';
-import 'package:koin/utils/helpers/formatters.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
 class KCircularBudgetProgress extends StatelessWidget {
@@ -14,11 +14,11 @@ class KCircularBudgetProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = THelperFunctions.isDarkMode(context);
+    final isDark = HelperFunctions.isDarkMode(context);
     final transactionController = TransactionController.instance;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: TSizes.defaultSpace),
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.defaultSpace),
       child: Column(
         children: [
           Text.rich(
@@ -29,7 +29,7 @@ class KCircularBudgetProgress extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 TextSpan(
-                  text: "July",
+                  text: 'July',
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
@@ -38,10 +38,10 @@ class KCircularBudgetProgress extends StatelessWidget {
             ),
             overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: 15.0),
-          Container(
-            height: THelperFunctions.screenHeight() * 0.2,
-            width: THelperFunctions.screenWidth(),
+          const SizedBox(height: 15.0),
+          SizedBox(
+            height: HelperFunctions.screenHeight() * 0.2,
+            width: HelperFunctions.screenWidth(),
             child: DashedCircularProgressBar.aspectRatio(
               aspectRatio: 1, // width ÷ height
 
@@ -49,8 +49,8 @@ class KCircularBudgetProgress extends StatelessWidget {
               progress: 75,
               startAngle: 0, // Start from top
               sweepAngle: 360, // Full circle
-              foregroundColor: TColors.primary,
-              backgroundColor: isDark ? TColors.darkestGrey : TColors.grey,
+              foregroundColor: AppColors.primary,
+              backgroundColor: isDark ? AppColors.darkestGrey : AppColors.grey,
               foregroundStrokeWidth: 10,
               backgroundStrokeWidth: 10,
 
@@ -64,14 +64,14 @@ class KCircularBudgetProgress extends StatelessWidget {
                   children: [
                     Column(
                       children: [
-                        KSimpleCircularIconButton(
+                        const KSimpleCircularIconButton(
                           icon: Icons.arrow_outward,
                           iconsize: 17.5,
                         ),
-                        SizedBox(height: 5),
+                        const SizedBox(height: 5),
                         Obx(
                           () => Text(
-                            KFormatters.formatToRupees(
+                            Formatters.formatToRupees(
                               transactionController.currentMonthSpend.value,
                             ),
                             style: Theme.of(context).textTheme.titleLarge,
@@ -84,19 +84,19 @@ class KCircularBudgetProgress extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 10.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                Text("Income (Jun)\n \$25,000"),
+                const Text('Income (Jun)\n \$25,000'),
                 Container(
                   width: 1,
                   height: 30,
-                  color: isDark ? TColors.darkerGrey : TColors.grey,
+                  color: isDark ? AppColors.darkerGrey : AppColors.grey,
                 ),
-                Text("Set monthly\nbudget"),
+                const Text('Set monthly\nbudget'),
               ],
             ),
           ),

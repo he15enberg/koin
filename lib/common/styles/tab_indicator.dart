@@ -25,11 +25,11 @@ class _BlurryPainter extends BoxPainter {
       ..shader =
           LinearGradient(
             colors: [
-              color.withOpacity(0.0),
-              color.withOpacity(0.8),
+              color.withValues(alpha: 0.0),
+              color.withValues(alpha: 0.8),
               color,
-              color.withOpacity(0.8),
-              color.withOpacity(0.0),
+              color.withValues(alpha: 0.8),
+              color.withValues(alpha: 0.0),
             ],
             stops: const [0.0, 0.4, 0.5, 0.6, 1.0],
           ).createShader(

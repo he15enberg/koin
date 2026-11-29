@@ -8,7 +8,7 @@ class DummyScreen extends StatelessWidget {
     return const Scaffold(
       body: Center(
         child: Text(
-          "This page is under development.\nContact @he15enberg for more info.",
+          'This page is under development.\nContact @he15enberg for more info.',
           textAlign: TextAlign.center,
         ),
       ),

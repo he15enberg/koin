@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:koin/data/local/app_database.dart';
 import 'package:koin/data/local/repositories/settings_repository.dart';
 import 'package:koin/data/local/repositories/transaction_repository.dart';
 import 'package:koin/features/onboarding/controllers/splash_controller.dart';
 import 'package:koin/features/transactions/controllers/transaction_controller.dart';
-import 'package:koin/services/sms_engine/sms_listener_service.dart';
+import 'package:koin/utils/logging/logger.dart';
+
 import 'app.dart';
 
 Future<void> main() async {
@@ -41,9 +41,9 @@ Future<void> main() async {
       Get.put(SplashController(), permanent: true);
     }
 
-    print('App initialization completed');
+    AppLogger.debug('App initialization completed');
   } catch (e) {
-    print('Error during app initialization: $e');
+    AppLogger.error('Error during app initialization: $e');
   }
 
   runApp(const App());

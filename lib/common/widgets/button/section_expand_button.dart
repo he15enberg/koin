@@ -16,7 +16,7 @@ class KSectionExpandButton extends StatelessWidget {
             Icon(
               Icons.keyboard_arrow_right_rounded,
               size: 25,
-              color: THelperFunctions.getThemeModeColor(opacity: 0.75),
+              color: HelperFunctions.getThemeModeColor(opacity: 0.75),
             ),
           ],
         ),

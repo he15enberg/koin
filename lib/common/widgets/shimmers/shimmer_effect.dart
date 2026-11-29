@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
+import 'package:shimmer/shimmer.dart';
 
 class KShimmerEffect extends StatelessWidget {
   const KShimmerEffect({
@@ -17,7 +17,7 @@ class KShimmerEffect extends StatelessWidget {
   final Color? color;
   @override
   Widget build(BuildContext context) {
-    final dark = THelperFunctions.isDarkMode(context);
+    final dark = HelperFunctions.isDarkMode(context);
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,
@@ -32,7 +32,7 @@ class KShimmerEffect extends StatelessWidget {
           width: width,
           height: height,
           decoration: BoxDecoration(
-            color: color ?? (dark ? TColors.darkerGrey : TColors.white),
+            color: color ?? (dark ? AppColors.darkerGrey : AppColors.white),
             borderRadius: BorderRadius.circular(radius),
           ),
         ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:koin/data/local/repositories/transaction_repository.dart';
 import 'package:koin/data/local/models/transaction_model.dart';
+import 'package:koin/data/local/repositories/transaction_repository.dart';
 import 'package:koin/features/transactions/screens/all_transactions/sections/categories_section.dart';
 import 'package:koin/features/transactions/screens/all_transactions/sections/merchants_section.dart';
 import 'package:koin/features/transactions/screens/all_transactions/sections/transactions_section.dart';
@@ -12,9 +12,9 @@ class AllTransactionsController extends GetxController
   static AllTransactionsController get instance => Get.find();
 
   final tabs = [
-    {"name": "Transactions", "section": KTransactionsSection()},
-    {"name": "Categories", "section": KCategoriesSection()},
-    {"name": "Merchants", "section": KMerchantSection()},
+    {'name': 'Transactions', 'section': const KTransactionsSection()},
+    {'name': 'Categories', 'section': const KCategoriesSection()},
+    {'name': 'Merchants', 'section': const KMerchantSection()},
   ];
 
   final RxBool isGraphOpen = false.obs;
@@ -59,7 +59,8 @@ class AllTransactionsController extends GetxController
     isLoading.value = true;
 
     // Fetch all transactions once
-    final transactions = await TransactionRepository.instance.getAllTransactions();
+    final transactions = await TransactionRepository.instance
+        .getAllTransactions();
     allTransactions.assignAll(transactions);
 
     // Load current month
@@ -145,15 +146,15 @@ class AllTransactionsController extends GetxController
             .fold(0.0, (sum, t) => sum + t.amount);
 
         return {
-          "key": entry.key,
-          "month": isCurrentYear
+          'key': entry.key,
+          'month': isCurrentYear
               ? DateFormat('MMM').format(date)
               : DateFormat("MMM''yy").format(date),
-          "debit_total": debitTotal,
-          "credit_total": creditTotal,
+          'debit_total': debitTotal,
+          'credit_total': creditTotal,
         };
       }).toList()
-      ..sort((a, b) => (b["key"] as String).compareTo(a["key"] as String));
+      ..sort((a, b) => (b['key'] as String).compareTo(a['key'] as String));
   }
 
   @override

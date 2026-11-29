@@ -1,32 +1,42 @@
 import 'package:flutter/material.dart';
 import '../../constants/colors.dart';
 
-class TSwitchTheme {
-  TSwitchTheme._();
+class KSwitchTheme {
+  KSwitchTheme._();
 
   static SwitchThemeData lightSwitchTheme = SwitchThemeData(
-    thumbColor: MaterialStateProperty.resolveWith((states) =>
-        states.contains(MaterialState.selected) ? TColors.white : TColors.grey),
-    trackColor: MaterialStateProperty.resolveWith((states) =>
-        states.contains(MaterialState.selected)
-            ? TColors.primary
-            : TColors.light),
-    trackOutlineColor: MaterialStateProperty.resolveWith((states) =>
-        states.contains(MaterialState.selected)
-            ? TColors.primary
-            : TColors.grey),
+    thumbColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? AppColors.white
+          : AppColors.grey,
+    ),
+    trackColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? AppColors.primary
+          : AppColors.light,
+    ),
+    trackOutlineColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? AppColors.primary
+          : AppColors.grey,
+    ),
   );
 
   static SwitchThemeData darkSwitchTheme = SwitchThemeData(
-    thumbColor: MaterialStateProperty.resolveWith((states) =>
-        states.contains(MaterialState.selected) ? TColors.white : TColors.grey),
-    trackColor: MaterialStateProperty.resolveWith((states) =>
-        states.contains(MaterialState.selected)
-            ? TColors.primary
-            : TColors.dark),
-    trackOutlineColor: MaterialStateProperty.resolveWith((states) =>
-        states.contains(MaterialState.selected)
-            ? TColors.primary
-            : TColors.grey),
+    thumbColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? AppColors.white
+          : AppColors.grey,
+    ),
+    trackColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? AppColors.primary
+          : AppColors.dark,
+    ),
+    trackOutlineColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? AppColors.primary
+          : AppColors.grey,
+    ),
   );
 }
