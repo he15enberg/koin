@@ -12,7 +12,14 @@ import 'package:koin_engine/koin_engine.dart';
 import 'package:test/test.dart';
 
 /// Golden files whose module has been ported. Each entry turns its group on.
-const ported = <String>{};
+const ported = <String>{
+  'parse_unit',
+  'parse_external',
+  'parse_synthetic',
+  'bills',
+  'categorize',
+  'reconcile',
+};
 
 final _dir = Directory('test/golden');
 
@@ -22,6 +29,18 @@ List<Map<String, Object?>> _load(String name) =>
         .where((l) => l.trim().isNotEmpty)
         .map((l) => jsonDecode(l) as Map<String, Object?>)
         .toList();
+
+/// Canonical JSON (keys sorted recursively) so key order never causes a false mismatch.
+String _canon(Object? v) => jsonEncode(_sortKeys(v));
+
+Object? _sortKeys(Object? v) {
+  if (v is Map) {
+    final keys = v.keys.map((k) => k.toString()).toList()..sort();
+    return {for (final k in keys) k: _sortKeys(v[k])};
+  }
+  if (v is List) return v.map(_sortKeys).toList();
+  return v;
+}
 
 String? _skip(String name) =>
     ported.contains(name) ? null : 'not ported yet (step 3)';
@@ -154,7 +173,7 @@ void main() {
         'balances': engine.balances(rec.kept).map((b) => b.toJson()).toList(),
       };
       for (final k in out.keys) {
-        if (jsonEncode(out[k]) != jsonEncode(got[k])) {
+        if (_canon(out[k]) != _canon(got[k])) {
           failures.add('scenario ${input['sms']}: $k differs');
         }
       }

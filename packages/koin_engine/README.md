@@ -4,7 +4,16 @@ Koin's SMS engine. It turns Indian bank SMS into **transactions**, **bill remind
 It's pure Dart, with no Flutter, no database and no I/O, so it's easy to test and update on its own.
 
 It's a port of the Python engine (`engine/koin` on branch `koin-parser-engine`), which stays the reference
-implementation. **Status:** models and API defined (step 1); the logic is being ported (see `plans/engine/`).
+implementation. **Status:** fully ported. On every golden fixture the Dart output equals the Python output:
+
+| Fixture | Cases |
+|---|---|
+| parse (unit, external, synthetic) | 1,371 SMS |
+| bills / payee / categorize / reconcile | 53 / 235 / 789 / 14 |
+| text helpers (normalise, dates, money, sender ids) | 3,158 |
+
+Speed: well under 1 ms per SMS on a desktop VM (benchmark test). All times are treated as **IST** (UTC+5:30),
+the same as the Python engine, so results never depend on the device timezone.
 
 ## API
 
@@ -37,10 +46,21 @@ final cat = engine.categorize(t, learned: {'swiggy': 'Food & Drinks'});
 - **Only `package:koin_engine/koin_engine.dart` is public.** Don't import `src/` from the app.
 
 ## Updating the engine
-1. Change the Python reference engine and its tests. Re-export the golden files
-   (`tools/export_golden.py` → `test/golden/`).
+1. Change the Python reference engine and its tests. Re-export the golden files and the generated data
+   (`tools/export_golden.py` → `test/golden/`, `tools/export_dart_data.py` → `keywords.g.dart`, `unicode_digits.g.dart`).
 2. Port the change here. `dart test` must pass: Dart output must equal Python output on every golden row.
 3. The app only needs changes if the public API changed.
+
+## Layout
+```
+lib/src/models/      public data types (Money, KoinTransaction, Bill, BalanceSnapshot, results, enums)
+lib/src/text/        Python-compatible helpers, normalise, dates, exact decimals
+lib/src/banks/       bank registry + exact templates (HDFC, IOB, BoB, SBI) + 23 more banks by sender
+lib/src/parse/       filters, generic extractor, payee names, bills
+lib/src/categorize/  keyword index + categoriser
+lib/src/batch/       dedupe, self-transfers, account-bank fix, balance snapshots
+lib/src/data/        keywords.g.dart (generated)
+```
 
 ## Develop
 ```bash

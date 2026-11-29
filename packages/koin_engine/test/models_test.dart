@@ -113,11 +113,4 @@ void main() {
     );
     expect(BalanceSnapshot.fromJson(s.toJson()), s);
   });
-
-  test('engine API is wired but not implemented yet (step 3)', () {
-    expect(
-      () => KoinEngine().parse(const Sms(body: 'x', sender: 'y')),
-      throwsUnimplementedError,
-    );
-  });
 }
