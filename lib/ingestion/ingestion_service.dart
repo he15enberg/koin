@@ -74,7 +74,9 @@ class IngestionService extends GetxService {
 
   Future<void> _onLiveSms(Sms sms) async {
     try {
-      lastReport.value = await _ingestor.ingest([sms], origin: SmsOrigin.live);
+      final r = await _ingestor.ingest([sms], origin: SmsOrigin.live);
+      lastReport.value = r;
+      AppLogger.info('Live SMS: $r'); // counts only, never the SMS text
     } catch (e, st) {
       AppLogger.error('Live SMS ingest failed', e, st);
     }

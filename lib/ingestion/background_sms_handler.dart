@@ -20,7 +20,8 @@ Future<void> onBackgroundSms(tel.SmsMessage message) async {
   KoinDatabase? db;
   try {
     db = KoinDatabase.open(hexKey: await DbKeyStore().readOrCreate());
-    await SmsIngestor(db).ingest([sms], origin: SmsOrigin.live);
+    final r = await SmsIngestor(db).ingest([sms], origin: SmsOrigin.live);
+    AppLogger.info('Background SMS: $r'); // counts only, never the SMS text
   } catch (e, st) {
     AppLogger.error('Background SMS ingest failed', e, st);
   } finally {

@@ -12,13 +12,9 @@ import '../services/settings_service.dart';
 /// Only the onboarding flags and profile are carried over. Old transactions are dropped: they came from the
 /// old parser, and a fresh SMS import with the new engine replaces them. The old file is deleted afterwards.
 abstract final class LegacyImport {
-  /// Where sqflite kept it on Android: `<app data>/databases/koin.db`.
+  /// Where the old app kept it: `getApplicationDocumentsDirectory()/koin.db`.
   static Future<File> oldFile() async => File(
-    p.join(
-      (await getApplicationSupportDirectory()).parent.path,
-      'databases',
-      'koin.db',
-    ),
+    p.join((await getApplicationDocumentsDirectory()).path, 'koin.db'),
   );
 
   static Future<void> run(SettingsService settings, {File? file}) async {
