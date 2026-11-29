@@ -185,6 +185,7 @@ class TransactionsDao extends DatabaseAccessor<KoinDatabase>
   /// Removes a stored transaction that turned out to be a duplicate of [keepId], moving the user's edits
   /// (category, notes, tags, excluded, location) to [keepId] when it has none of its own.
   Future<void> mergeInto(String dropId, String keepId) => transaction(() async {
+    if (dropId == keepId) return; // never delete a row into itself
     final drop = await (select(
       transactions,
     )..where((t) => t.txnId.equals(dropId))).getSingleOrNull();

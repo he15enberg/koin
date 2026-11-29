@@ -52,7 +52,9 @@ final key = smsKey(sms);
 1. Change the Python reference engine and its tests. Re-export the golden files and the generated data
    (`tools/export_golden.py` → `test/golden/`, `tools/export_dart_data.py` → `keywords.g.dart`, `unicode_digits.g.dart`).
 2. Port the change here. `dart test` must pass: Dart output must equal Python output on every golden row.
-3. The app only needs changes if the public API changed.
+3. Bump `koinEngineVersion` when parsing output can change: the app then re-parses stored SMS once
+   (engine fields refresh, user edits are kept).
+4. The app only needs changes if the public API changed.
 
 ## Layout
 ```

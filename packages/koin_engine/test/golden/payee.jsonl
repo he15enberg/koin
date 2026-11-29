@@ -124,6 +124,7 @@
 {"in": {"merchant": "C N S FUEL PORT", "vpa": null}, "out": {"payee": "C N S Fuel Port", "payee_type": "merchant"}}
 {"in": {"merchant": null, "vpa": "someone@axisbank"}, "out": {"payee": "someone@axisbank", "payee_type": "person"}}
 {"in": {"merchant": "JetBrains AI", "vpa": null}, "out": {"payee": "JetBrains AI", "payee_type": "person"}}
+{"in": {"merchant": "S TESTNAME", "vpa": null}, "out": {"payee": "S Testname", "payee_type": "person"}}
 {"in": {"merchant": "BLINKIT -- INR 349.00 Dr. A", "vpa": null}, "out": {"payee": "Blinkit", "payee_type": "merchant"}}
 {"in": {"merchant": "SUNRISE SOFTWARE LLP", "vpa": null}, "out": {"payee": "Sunrise Software", "payee_type": "merchant"}}
 {"in": {"merchant": "GANGA TEXTILES", "vpa": null}, "out": {"payee": "Ganga Textiles", "payee_type": "merchant"}}

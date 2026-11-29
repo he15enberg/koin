@@ -13,9 +13,8 @@ import '../services/settings_service.dart';
 /// old parser, and a fresh SMS import with the new engine replaces them. The old file is deleted afterwards.
 abstract final class LegacyImport {
   /// Where the old app kept it: `getApplicationDocumentsDirectory()/koin.db`.
-  static Future<File> oldFile() async => File(
-    p.join((await getApplicationDocumentsDirectory()).path, 'koin.db'),
-  );
+  static Future<File> oldFile() async =>
+      File(p.join((await getApplicationDocumentsDirectory()).path, 'koin.db'));
 
   static Future<void> run(SettingsService settings, {File? file}) async {
     final f = file ?? await oldFile();

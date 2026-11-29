@@ -9,6 +9,7 @@ abstract final class SettingKeys {
   static const smsImportCompleted = 'sms_import_completed';
   static const needsReimport = 'needs_reimport';
   static const lastInboxScanMs = 'last_inbox_scan_ms';
+  static const engineVersion = 'engine_version';
   static const userName = 'user_name';
   static const phoneNumber = 'phone_number';
   static const smsPermissionGranted = 'sms_permission_granted';

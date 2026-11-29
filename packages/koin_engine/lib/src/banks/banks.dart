@@ -222,7 +222,7 @@ final iob = Bank(
   [
     Template(
       'IOB_SB_DRCR',
-      'Rs\\. ?$_a (?P<dir>Debited|Credited) to SB-x*(?P<acct>\\d+) AcBal: ?$_bal CLRBal: ?(?P<clr>-?[\\d,.]+) (?P<narr>.*?) ?on (?P<date>\\d{2}-\\d{2}-\\d{4}) (?P<time>\\d{2}:\\d{2}:\\d{2})\\.IOB\\b.*',
+      'Rs\\. ?$_a (?P<dir>Debited|Credited) (?:to|from) SB-x*(?P<acct>\\d+) AcBal: ?$_bal CLRBal: ?(?P<clr>-?[\\d,.]+) (?P<narr>.*?) ?on (?P<date>\\d{2}-\\d{2}-\\d{4}) (?P<time>\\d{2}:\\d{2}:\\d{2})\\.IOB\\b.*',
       null,
       null,
       _iobSb,

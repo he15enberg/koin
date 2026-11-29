@@ -111,6 +111,12 @@ class KoinEngine {
       batch.balanceSnapshots(txns);
 }
 
+/// Bumped whenever parsing output can change (new or fixed templates, payee or category rules).
+/// The app re-parses stored SMS once when it sees a new value.
+///
+/// History: 1 = first Dart port; 2 = IOB "Debited from SB-" form.
+const koinEngineVersion = 2;
+
 /// Stable id for an SMS: the same message re-scanned from the inbox always gets the same id.
 String smsKey(Sms sms) {
   final core = senderParts(sms.sender).$1;

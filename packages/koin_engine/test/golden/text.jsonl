@@ -520,6 +520,8 @@
 {"fn": "find_date", "in": "INR 2000.00 debited from A/c no. XX589034 on AXIS BANK L 04-11-2025 16:06:39 IST. Avl bal: INR 98919.81. Not you? SMS BLOCKCARD XX0192 to +919951860002 - Axis Bank", "out": "2025-11-04T16:06:39"}
 {"fn": "normalize", "in": "USD 11.80 spent using ICICI Bank Card XX7004 on 03-Sep-25 on JetBrains AI. Avl Limit: INR 17,95,899.53. If not you, call 1800 2662/SMS BLOCK 7004 to 9215676766.", "out": "USD 11.80 spent using ICICI Bank Card XX7004 on 03-Sep-25 on JetBrains AI. Avl Limit: INR 17,95,899.53. If not you, call 1800 2662/SMS BLOCK 7004 to 9215676766."}
 {"fn": "find_date", "in": "USD 11.80 spent using ICICI Bank Card XX7004 on 03-Sep-25 on JetBrains AI. Avl Limit: INR 17,95,899.53. If not you, call 1800 2662/SMS BLOCK 7004 to 9215676766.", "out": "2025-09-03"}
+{"fn": "normalize", "in": "Rs.6000.00 Debited from SB-xxx1234 AcBal:2224.40 CLRBal: 2224.40 [S TESTNAME ] SAMPLE NAGAR on 23-11-2026 13:18:24.IOB.", "out": "Rs.6000.00 Debited from SB-xxx1234 AcBal:2224.40 CLRBal: 2224.40 [S TESTNAME ] SAMPLE NAGAR on 23-11-2026 13:18:24.IOB."}
+{"fn": "find_date", "in": "Rs.6000.00 Debited from SB-xxx1234 AcBal:2224.40 CLRBal: 2224.40 [S TESTNAME ] SAMPLE NAGAR on 23-11-2026 13:18:24.IOB.", "out": "2026-11-23T13:18:24"}
 {"fn": "normalize", "in": "Recharge Successful !\nPlan Name : 629.00\nJio Number : 7339059057\nEntitlement : \nBenefits: Unlimited 5G data, 112GB(2GB/Day 4G Data), Unlimited Voice, 100 SMS/Day & Subscription to Jio Apps. Validity - 56 Days\nTransaction ID : BR000DTJGSV4\nView plan details - http://tiny.jio.com/dmyjioplans\nYou can check usage details for this recharge by clicking http://tiny.jio.com/dviewstatmnt", "out": "Recharge Successful ! Plan Name : 629.00 Jio Number : 7339059057 Entitlement : Benefits: Unlimited 5G data, 112GB(2GB/Day 4G Data), Unlimited Voice, 100 SMS/Day & Subscription to Jio Apps. Validity - 56 Days Transaction ID : BR000DTJGSV4 View plan details - http://tiny.jio.com/dmyjioplans You can check usage details for this recharge by clicking http://tiny.jio.com/dviewstatmnt"}
 {"fn": "find_date", "in": "Recharge Successful ! Plan Name : 629.00 Jio Number : 7339059057 Entitlement : Benefits: Unlimited 5G data, 112GB(2GB/Day 4G Data), Unlimited Voice, 100 SMS/Day & Subscription to Jio Apps. Validity - 56 Days Transaction ID : BR000DTJGSV4 View plan details - http://tiny.jio.com/dmyjioplans You can check usage details for this recharge by clicking http://tiny.jio.com/dviewstatmnt", "out": null}
 {"fn": "normalize", "in": "UPI/P2M/402917365512/BLINKIT -- INR 349.00 Dr. A/c **2231 dt 03-11-26. Avl Bal INR 8,412.09 -Banyan Bank", "out": "UPI/P2M/402917365512/BLINKIT -- INR 349.00 Dr. A/c **2231 dt 03-11-26. Avl Bal INR 8,412.09 -Banyan Bank"}
@@ -2656,6 +2658,8 @@
 {"fn": "is_personal_number", "in": "VM-INDUSB-S", "out": false}
 {"fn": "sender_parts", "in": "VM-IOBCHN-S", "out": ["IOBCHN", "S"]}
 {"fn": "is_personal_number", "in": "VM-IOBCHN-S", "out": false}
+{"fn": "sender_parts", "in": "VM-IOBCHN-T", "out": ["IOBCHN", "T"]}
+{"fn": "is_personal_number", "in": "VM-IOBCHN-T", "out": false}
 {"fn": "sender_parts", "in": "VM-KOTAKB-S", "out": ["KOTAKB", "S"]}
 {"fn": "is_personal_number", "in": "VM-KOTAKB-S", "out": false}
 {"fn": "sender_parts", "in": "VM-OTP-S", "out": ["OTP", "S"]}
@@ -2874,6 +2878,7 @@
 {"fn": "money", "in": "22,691.00", "out": 2269100}
 {"fn": "money", "in": "221510475510", "out": 22151047551000}
 {"fn": "money", "in": "222222222222", "out": 22222222222200}
+{"fn": "money", "in": "2224.40", "out": 222440}
 {"fn": "money", "in": "23", "out": 2300}
 {"fn": "money", "in": "232.00", "out": 23200}
 {"fn": "money", "in": "24", "out": 2400}
@@ -3010,6 +3015,7 @@
 {"fn": "money", "in": "599", "out": 59900}
 {"fn": "money", "in": "60", "out": 6000}
 {"fn": "money", "in": "60.00", "out": 6000}
+{"fn": "money", "in": "6000.00", "out": 600000}
 {"fn": "money", "in": "600000000001", "out": 60000000000100}
 {"fn": "money", "in": "600000000002", "out": 60000000000200}
 {"fn": "money", "in": "600000000003", "out": 60000000000300}

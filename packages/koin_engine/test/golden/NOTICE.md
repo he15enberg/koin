@@ -5,14 +5,14 @@ output was computed by the Python reference engine. Re-export whenever the Pytho
 
 | File | Rows | Inputs from |
 |---|---|---|
-| `parse_unit.jsonl` | 270 | SMS used by the engine's own test suite (synthetic, written for the tests) |
+| `parse_unit.jsonl` | 271 | SMS used by the engine's own test suite (synthetic, written for the tests) |
 | `parse_external.jsonl` | 108 | real-format test SMS from MIT projects: harshsingh-io/indian-bank-sms-parser, manojrajm/KaasuPilot, akshar2324/txnparse |
 | `parse_synthetic.jsonl` | 993 | tiny-aya-sms-extract English (809 rows, CC-BY-4.0, Anshul-Amin / Meowniece) and FinnDot finnai-slm-data-v4 English (184 rows, Apache-2.0, finndot); fully synthetic |
 | `bills.jsonl` | 53 | subset of the parse files that produced a bill |
-| `payee.jsonl` | 235 | (merchant, vpa) pairs from the tests and all parse files |
-| `categorize.jsonl` | 789 | categoriser calls from the tests + the default category of every parsed transaction |
+| `payee.jsonl` | 236 | (merchant, vpa) pairs from the tests and all parse files |
+| `categorize.jsonl` | 790 | categoriser calls from the tests + the default category of every parsed transaction |
 | `reconcile.jsonl` | 14 | dedupe / account-bank scenarios from the engine's tests |
-| `text.jsonl` | 3158 | normalisation, dates, sender ids and money parsing over all inputs |
+| `text.jsonl` | 3164 | normalisation, dates, sender ids and money parsing over all inputs |
 
 No real personal SMS are included. The export is checked with `tools/leak_scan.py` against the private data.
 Attribution: tiny-aya data is CC-BY-4.0 (https://huggingface.co/datasets/Meowniece/tiny-aya-sms-extract-v2-data);

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:koin_engine/koin_engine.dart' show Sms;
+import 'package:koin_engine/koin_engine.dart' show Sms, koinEngineVersion;
 
 import '../data/db/app_database.dart';
 import '../data/repositories/settings_repository.dart';
@@ -37,14 +37,22 @@ class IngestionService extends GetxService {
   Future<IngestReport> importInbox() => _scan(sinceMs: null);
 
   /// Only SMS since the last scan (minus an overlap). Run on every app start.
+  /// After an engine update, the whole inbox is parsed again once instead.
   Future<IngestReport> catchUp() async {
+    if (await _settings.getInt(SettingKeys.engineVersion) !=
+        koinEngineVersion) {
+      return _scan(sinceMs: null, reparse: true);
+    }
     final last = await _settings.getInt(SettingKeys.lastInboxScanMs);
     return _scan(
       sinceMs: last == null ? null : last - catchUpOverlap.inMilliseconds,
     );
   }
 
-  Future<IngestReport> _scan({required int? sinceMs}) async {
+  Future<IngestReport> _scan({
+    required int? sinceMs,
+    bool reparse = false,
+  }) async {
     final startedAt = DateTime.now().millisecondsSinceEpoch;
     progress.value = const IngestProgress(IngestPhase.reading);
     try {
@@ -52,8 +60,12 @@ class IngestionService extends GetxService {
       final report = await _ingestor.ingest(
         inbox,
         onProgress: (p) => progress.value = p,
+        reparse: reparse,
       );
       await _settings.setInt(SettingKeys.lastInboxScanMs, startedAt);
+      if (sinceMs == null) {
+        await _settings.setInt(SettingKeys.engineVersion, koinEngineVersion);
+      }
       if (sinceMs == null) {
         await _settings.setBool(SettingKeys.smsImportCompleted, value: true);
       }

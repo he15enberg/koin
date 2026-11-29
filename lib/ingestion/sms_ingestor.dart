@@ -91,8 +91,9 @@ class SmsIngestor {
     List<Sms> batch, {
     SmsOrigin origin = SmsOrigin.inbox,
     void Function(IngestProgress)? onProgress,
+    bool reparse = false,
   }) {
-    final run = _tail.then((_) => _ingest(batch, origin, onProgress));
+    final run = _tail.then((_) => _ingest(batch, origin, onProgress, reparse));
     _tail = run.then((_) {}, onError: (_) {});
     return run;
   }
@@ -101,6 +102,7 @@ class SmsIngestor {
     List<Sms> batch,
     SmsOrigin origin,
     void Function(IngestProgress)? onProgress,
+    bool reparse,
   ) async {
     final now = _clock();
     var skipped = 0;
@@ -114,7 +116,12 @@ class SmsIngestor {
       }
       if (byKey.putIfAbsent(smsKey(s), () => s) != s) skipped++;
     }
-    final known = await _db.smsLogDao.knownKeys(byKey.keys);
+    // reparse (new engine version): run already-processed SMS again; stored transactions get their engine
+    // fields refreshed (user edits are kept). Inbox copies of live SMS stay skipped, or they would double up.
+    final known = await _db.smsLogDao.knownKeys(
+      byKey.keys,
+      onlyStatuses: reparse ? {SmsStatus.echo} : null,
+    );
     skipped += known.length;
     byKey.removeWhere((k, _) => known.contains(k));
 
@@ -219,8 +226,15 @@ class SmsIngestor {
       final existingRows = await _db.transactionsDao.rowsSince(
         oldest - reconcileWindow.inMilliseconds,
       );
-      final existing = {
+      // Rows being parsed again (reparse) are not "existing": the fresh parse replaces them. Otherwise the
+      // engine would see the stored copy and the new copy as the same SMS and drop one of them.
+      final reparsing = {for (final t in newTxns) t.txnId};
+      final stored = <String, KoinTransaction>{
         for (final r in existingRows) r.txnId: EngineMapper.fromRow(r),
+      };
+      final existing = {
+        for (final e in stored.entries)
+          if (!reparsing.contains(e.key)) e.key: e.value,
       };
       final userName = await SettingsRepository(
         _db,
@@ -241,7 +255,7 @@ class SmsIngestor {
         for (final t in rec.kept) t.copyWith(category: engine.categorize(t)),
       ];
       for (final t in kept) {
-        final old = existing[t.txnId];
+        final old = stored[t.txnId];
         if (old == null) {
           transactions++;
           upserts.add(EngineMapper.toCompanion(t, nowMs: now));
@@ -264,7 +278,8 @@ class SmsIngestor {
       for (final d in rec.duplicates) {
         final t = d.transaction;
         final into = t.duplicateOf!;
-        if (existing.containsKey(t.txnId)) {
+        if (stored.containsKey(t.txnId)) {
+          if (t.txnId == into) continue;
           merges.add((
             t.txnId,
             into,
@@ -287,7 +302,7 @@ class SmsIngestor {
       }
       final newKept = [
         for (final t in kept)
-          if (!existing.containsKey(t.txnId)) t,
+          if (!stored.containsKey(t.txnId)) t,
       ];
       for (final b in engine.balances(newKept)) {
         snapshots.add(EngineMapper.snapshotToCompanion(b));

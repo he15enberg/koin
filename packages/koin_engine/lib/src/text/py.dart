@@ -26,7 +26,8 @@ Match? matchStart(RegExp re, String text) => re.matchAsPrefix(text);
 
 /// Python's `str.isspace()` characters (differs from JS `\s`: includes \x1c-\x1f and \x85, excludes U+FEFF).
 /// Built from code points so no invisible characters live in the source.
-final String pyWs = '[\t\n\x0B\f\r\x1C-\x1F \x85\xA0'
+final String pyWs =
+    '[\t\n\x0B\f\r\x1C-\x1F \x85\xA0'
     '${String.fromCharCode(0x1680)}${String.fromCharCode(0x2000)}-${String.fromCharCode(0x200A)}'
     '${String.fromCharCodes(const [0x2028, 0x2029, 0x202F, 0x205F, 0x3000])}]';
 final _wsRun = RegExp('$pyWs+');

@@ -3,7 +3,7 @@
 /// This is the only public import. Everything under `src/` is private to the package.
 library;
 
-export 'src/api/engine.dart' show KoinEngine, smsKey;
+export 'src/api/engine.dart' show KoinEngine, koinEngineVersion, smsKey;
 export 'src/models/balance_snapshot.dart';
 export 'src/models/bill.dart';
 export 'src/models/enums.dart';

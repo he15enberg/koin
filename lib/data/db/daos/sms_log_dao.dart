@@ -15,7 +15,12 @@ class SmsLogDao extends DatabaseAccessor<KoinDatabase> with _$SmsLogDaoMixin {
       batch((b) => b.insertAllOnConflictUpdate(smsLog, rows));
 
   /// Which of [keys] were already processed, so a re-scan can skip them. Failed ones are retried.
-  Future<Set<String>> knownKeys(Iterable<String> keys) async {
+  ///
+  /// With [onlyStatuses], only keys stored with one of those statuses count as known.
+  Future<Set<String>> knownKeys(
+    Iterable<String> keys, {
+    Set<String>? onlyStatuses,
+  }) async {
     final list = keys.toList();
     final out = <String>{};
     for (var i = 0; i < list.length; i += 500) {
@@ -25,7 +30,12 @@ class SmsLogDao extends DatabaseAccessor<KoinDatabase> with _$SmsLogDaoMixin {
       );
       final q = selectOnly(smsLog)
         ..addColumns([smsLog.smsKey])
-        ..where(smsLog.smsKey.isIn(chunk) & smsLog.status.isNotValue('error'));
+        ..where(
+          smsLog.smsKey.isIn(chunk) &
+              (onlyStatuses == null
+                  ? smsLog.status.isNotValue('error')
+                  : smsLog.status.isIn(onlyStatuses)),
+        );
       out.addAll((await q.get()).map((r) => r.read(smsLog.smsKey)!));
     }
     return out;

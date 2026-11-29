@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koin/data/db/app_database.dart';
@@ -211,6 +212,69 @@ void main() {
       ingestor.ingest([debit(_upi)]),
     ]);
     expect(await txnCount(), 1);
+  });
+
+  group('reparse after an engine update', () {
+    test(
+      'refreshes old engine output, keeps user edits, adds nothing',
+      () async {
+        await ingestor.ingest([debit(_upi)]);
+        final id = (await db.transactionsDao.rowsSince(0)).single.txnId;
+        // pretend an older engine stored worse data
+        await (db.update(
+          db.transactions,
+        )..where((t) => t.txnId.equals(id))).write(
+          const TransactionsCompanion(
+            payee: Value(null),
+            category: Value('Other'),
+          ),
+        );
+        await TransactionRepository(db).setNotes(id, 'mine');
+
+        expect(
+          (await ingestor.ingest([debit(_upi)])).transactions,
+          0,
+        ); // normal scan skips it
+        expect((await db.transactionsDao.rowsSince(0)).single.payee, isNull);
+
+        final r = await ingestor.ingest([debit(_upi)], reparse: true);
+        expect(r.transactions, 0);
+        final row = (await db.transactionsDao.rowsSince(0)).single;
+        expect(row.payee, 'Swiggy');
+        expect(row.category, 'Food & Drinks');
+        expect(row.notes, 'mine');
+      },
+    );
+
+    test('inbox copies of live SMS are still skipped', () async {
+      await ingestor.ingest([debit(_upi)], origin: SmsOrigin.live);
+      await ingestor.ingest([debit(_upi, at: _t0 + 30000)]); // echo
+      await ingestor.ingest([debit(_upi, at: _t0 + 30000)], reparse: true);
+      expect(await txnCount(), 1);
+    });
+
+    test('catch-up re-parses once per engine version', () async {
+      final src = FakeSmsSource([debit(_upi)]);
+      final svc = IngestionService(db: db, source: src, ingestor: ingestor);
+      final settings = SettingsRepository(db);
+      await svc.importInbox();
+      expect(
+        await settings.getInt(SettingKeys.engineVersion),
+        koinEngineVersion,
+      );
+
+      await settings.setInt(SettingKeys.engineVersion, koinEngineVersion - 1);
+      await svc.catchUp();
+      expect(src.lastSince, isNull); // full re-parse
+      expect(
+        await settings.getInt(SettingKeys.engineVersion),
+        koinEngineVersion,
+      );
+
+      await svc.catchUp();
+      expect(src.lastSince, isNotNull); // back to incremental
+      expect(await txnCount(), 1);
+    });
   });
 
   group('IngestionService', () {
