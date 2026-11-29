@@ -100,18 +100,21 @@ abstract final class EngineMapper {
     updatedAt: Value(nowMs),
   );
 
-  static BillsCompanion billToCompanion(Bill b, {required int nowMs}) =>
-      BillsCompanion(
-        billId: Value(b.billId),
-        kind: Value(b.kind.wire),
-        biller: Value(b.biller),
-        amountDueMinor: Value(b.amountDue.minor),
-        minDueMinor: Value(b.minDue?.minor),
-        dueDate: Value(b.dueDate),
-        accountLast4: Value(b.accountLast4),
-        smsKey: Value(b.smsId ?? b.billId),
-        createdAt: Value(nowMs),
-      );
+  static BillsCompanion billToCompanion(
+    Bill b, {
+    required int nowMs,
+    String? smsKey,
+  }) => BillsCompanion(
+    billId: Value(b.billId),
+    kind: Value(b.kind.wire),
+    biller: Value(b.biller),
+    amountDueMinor: Value(b.amountDue.minor),
+    minDueMinor: Value(b.minDue?.minor),
+    dueDate: Value(b.dueDate),
+    accountLast4: Value(b.accountLast4),
+    smsKey: Value(smsKey ?? b.smsId ?? b.billId),
+    createdAt: Value(nowMs),
+  );
 
   static BalanceSnapshotsCompanion snapshotToCompanion(
     BalanceSnapshot s, {
@@ -134,6 +137,7 @@ abstract final class EngineMapper {
     required String status,
     String? reason,
     String? txnId,
+    String origin = 'inbox',
     required int nowMs,
   }) => SmsLogCompanion(
     smsKey: Value(smsKey),
@@ -144,6 +148,7 @@ abstract final class EngineMapper {
     reason: Value(reason),
     txnId: Value(txnId),
     processedAt: Value(nowMs),
+    origin: Value(origin),
   );
 
   // ---------------------------------------------------------------- rows -> engine

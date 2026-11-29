@@ -19,6 +19,10 @@ class SmsLog extends Table {
   TextColumn get txnId => text().nullable()();
   IntColumn get processedAt => integer()();
 
+  /// inbox | live. A live SMS carries the SMS-centre time, the inbox copy the receive time, so the same SMS
+  /// gets two keys; ingestion pairs them up ("echo") so it is never counted twice.
+  TextColumn get origin => text().withDefault(const Constant('inbox'))();
+
   @override
   Set<Column> get primaryKey => {smsKey};
 }

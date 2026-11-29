@@ -2130,6 +2130,16 @@ class $SmsLogTable extends SmsLog with TableInfo<$SmsLogTable, SmsLogRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _originMeta = const VerificationMeta('origin');
+  @override
+  late final GeneratedColumn<String> origin = GeneratedColumn<String>(
+    'origin',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('inbox'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     smsKey,
@@ -2140,6 +2150,7 @@ class $SmsLogTable extends SmsLog with TableInfo<$SmsLogTable, SmsLogRow> {
     reason,
     txnId,
     processedAt,
+    origin,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2219,6 +2230,12 @@ class $SmsLogTable extends SmsLog with TableInfo<$SmsLogTable, SmsLogRow> {
     } else if (isInserting) {
       context.missing(_processedAtMeta);
     }
+    if (data.containsKey('origin')) {
+      context.handle(
+        _originMeta,
+        origin.isAcceptableOrUnknown(data['origin']!, _originMeta),
+      );
+    }
     return context;
   }
 
@@ -2260,6 +2277,10 @@ class $SmsLogTable extends SmsLog with TableInfo<$SmsLogTable, SmsLogRow> {
         DriftSqlType.int,
         data['${effectivePrefix}processed_at'],
       )!,
+      origin: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}origin'],
+      )!,
     );
   }
 
@@ -2284,6 +2305,10 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
   /// The transaction this SMS produced, or the kept transaction it duplicated.
   final String? txnId;
   final int processedAt;
+
+  /// inbox | live. A live SMS carries the SMS-centre time, the inbox copy the receive time, so the same SMS
+  /// gets two keys; ingestion pairs them up ("echo") so it is never counted twice.
+  final String origin;
   const SmsLogRow({
     required this.smsKey,
     required this.sender,
@@ -2293,6 +2318,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
     this.reason,
     this.txnId,
     required this.processedAt,
+    required this.origin,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2309,6 +2335,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
       map['txn_id'] = Variable<String>(txnId);
     }
     map['processed_at'] = Variable<int>(processedAt);
+    map['origin'] = Variable<String>(origin);
     return map;
   }
 
@@ -2326,6 +2353,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
           ? const Value.absent()
           : Value(txnId),
       processedAt: Value(processedAt),
+      origin: Value(origin),
     );
   }
 
@@ -2343,6 +2371,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
       reason: serializer.fromJson<String?>(json['reason']),
       txnId: serializer.fromJson<String?>(json['txnId']),
       processedAt: serializer.fromJson<int>(json['processedAt']),
+      origin: serializer.fromJson<String>(json['origin']),
     );
   }
   @override
@@ -2357,6 +2386,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
       'reason': serializer.toJson<String?>(reason),
       'txnId': serializer.toJson<String?>(txnId),
       'processedAt': serializer.toJson<int>(processedAt),
+      'origin': serializer.toJson<String>(origin),
     };
   }
 
@@ -2369,6 +2399,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
     Value<String?> reason = const Value.absent(),
     Value<String?> txnId = const Value.absent(),
     int? processedAt,
+    String? origin,
   }) => SmsLogRow(
     smsKey: smsKey ?? this.smsKey,
     sender: sender ?? this.sender,
@@ -2378,6 +2409,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
     reason: reason.present ? reason.value : this.reason,
     txnId: txnId.present ? txnId.value : this.txnId,
     processedAt: processedAt ?? this.processedAt,
+    origin: origin ?? this.origin,
   );
   SmsLogRow copyWithCompanion(SmsLogCompanion data) {
     return SmsLogRow(
@@ -2393,6 +2425,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
       processedAt: data.processedAt.present
           ? data.processedAt.value
           : this.processedAt,
+      origin: data.origin.present ? data.origin.value : this.origin,
     );
   }
 
@@ -2406,7 +2439,8 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
           ..write('status: $status, ')
           ..write('reason: $reason, ')
           ..write('txnId: $txnId, ')
-          ..write('processedAt: $processedAt')
+          ..write('processedAt: $processedAt, ')
+          ..write('origin: $origin')
           ..write(')'))
         .toString();
   }
@@ -2421,6 +2455,7 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
     reason,
     txnId,
     processedAt,
+    origin,
   );
   @override
   bool operator ==(Object other) =>
@@ -2433,7 +2468,8 @@ class SmsLogRow extends DataClass implements Insertable<SmsLogRow> {
           other.status == this.status &&
           other.reason == this.reason &&
           other.txnId == this.txnId &&
-          other.processedAt == this.processedAt);
+          other.processedAt == this.processedAt &&
+          other.origin == this.origin);
 }
 
 class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
@@ -2445,6 +2481,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
   final Value<String?> reason;
   final Value<String?> txnId;
   final Value<int> processedAt;
+  final Value<String> origin;
   final Value<int> rowid;
   const SmsLogCompanion({
     this.smsKey = const Value.absent(),
@@ -2455,6 +2492,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
     this.reason = const Value.absent(),
     this.txnId = const Value.absent(),
     this.processedAt = const Value.absent(),
+    this.origin = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SmsLogCompanion.insert({
@@ -2466,6 +2504,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
     this.reason = const Value.absent(),
     this.txnId = const Value.absent(),
     required int processedAt,
+    this.origin = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : smsKey = Value(smsKey),
        sender = Value(sender),
@@ -2482,6 +2521,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
     Expression<String>? reason,
     Expression<String>? txnId,
     Expression<int>? processedAt,
+    Expression<String>? origin,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2493,6 +2533,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
       if (reason != null) 'reason': reason,
       if (txnId != null) 'txn_id': txnId,
       if (processedAt != null) 'processed_at': processedAt,
+      if (origin != null) 'origin': origin,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2506,6 +2547,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
     Value<String?>? reason,
     Value<String?>? txnId,
     Value<int>? processedAt,
+    Value<String>? origin,
     Value<int>? rowid,
   }) {
     return SmsLogCompanion(
@@ -2517,6 +2559,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
       reason: reason ?? this.reason,
       txnId: txnId ?? this.txnId,
       processedAt: processedAt ?? this.processedAt,
+      origin: origin ?? this.origin,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2548,6 +2591,9 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
     if (processedAt.present) {
       map['processed_at'] = Variable<int>(processedAt.value);
     }
+    if (origin.present) {
+      map['origin'] = Variable<String>(origin.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2565,6 +2611,7 @@ class SmsLogCompanion extends UpdateCompanion<SmsLogRow> {
           ..write('reason: $reason, ')
           ..write('txnId: $txnId, ')
           ..write('processedAt: $processedAt, ')
+          ..write('origin: $origin, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5900,6 +5947,7 @@ typedef $$SmsLogTableCreateCompanionBuilder =
       Value<String?> reason,
       Value<String?> txnId,
       required int processedAt,
+      Value<String> origin,
       Value<int> rowid,
     });
 typedef $$SmsLogTableUpdateCompanionBuilder =
@@ -5912,6 +5960,7 @@ typedef $$SmsLogTableUpdateCompanionBuilder =
       Value<String?> reason,
       Value<String?> txnId,
       Value<int> processedAt,
+      Value<String> origin,
       Value<int> rowid,
     });
 
@@ -5961,6 +6010,11 @@ class $$SmsLogTableFilterComposer
 
   ColumnFilters<int> get processedAt => $composableBuilder(
     column: $table.processedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get origin => $composableBuilder(
+    column: $table.origin,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -6013,6 +6067,11 @@ class $$SmsLogTableOrderingComposer
     column: $table.processedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get origin => $composableBuilder(
+    column: $table.origin,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SmsLogTableAnnotationComposer
@@ -6051,6 +6110,9 @@ class $$SmsLogTableAnnotationComposer
     column: $table.processedAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get origin =>
+      $composableBuilder(column: $table.origin, builder: (column) => column);
 }
 
 class $$SmsLogTableTableManager
@@ -6089,6 +6151,7 @@ class $$SmsLogTableTableManager
                 Value<String?> reason = const Value.absent(),
                 Value<String?> txnId = const Value.absent(),
                 Value<int> processedAt = const Value.absent(),
+                Value<String> origin = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SmsLogCompanion(
                 smsKey: smsKey,
@@ -6099,6 +6162,7 @@ class $$SmsLogTableTableManager
                 reason: reason,
                 txnId: txnId,
                 processedAt: processedAt,
+                origin: origin,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6111,6 +6175,7 @@ class $$SmsLogTableTableManager
                 Value<String?> reason = const Value.absent(),
                 Value<String?> txnId = const Value.absent(),
                 required int processedAt,
+                Value<String> origin = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SmsLogCompanion.insert(
                 smsKey: smsKey,
@@ -6121,6 +6186,7 @@ class $$SmsLogTableTableManager
                 reason: reason,
                 txnId: txnId,
                 processedAt: processedAt,
+                origin: origin,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

@@ -14,7 +14,7 @@ class SmsLogDao extends DatabaseAccessor<KoinDatabase> with _$SmsLogDaoMixin {
   Future<void> putAll(List<SmsLogCompanion> rows) =>
       batch((b) => b.insertAllOnConflictUpdate(smsLog, rows));
 
-  /// Which of [keys] were already processed, so a re-scan can skip them.
+  /// Which of [keys] were already processed, so a re-scan can skip them. Failed ones are retried.
   Future<Set<String>> knownKeys(Iterable<String> keys) async {
     final list = keys.toList();
     final out = <String>{};
@@ -25,7 +25,7 @@ class SmsLogDao extends DatabaseAccessor<KoinDatabase> with _$SmsLogDaoMixin {
       );
       final q = selectOnly(smsLog)
         ..addColumns([smsLog.smsKey])
-        ..where(smsLog.smsKey.isIn(chunk));
+        ..where(smsLog.smsKey.isIn(chunk) & smsLog.status.isNotValue('error'));
       out.addAll((await q.get()).map((r) => r.read(smsLog.smsKey)!));
     }
     return out;
@@ -56,4 +56,38 @@ class SmsLogDao extends DatabaseAccessor<KoinDatabase> with _$SmsLogDaoMixin {
             ..orderBy([(s) => OrderingTerm.desc(s.timestampMs)])
             ..limit(limit))
           .watch();
+
+  /// Rows of one origin with `fromMs <= timestampMs <= toMs` (for pairing live SMS with their inbox copy).
+  Future<List<SmsLogRow>> rowsInRange(String origin, int fromMs, int toMs) =>
+      (select(smsLog)..where(
+            (s) =>
+                s.origin.equals(origin) &
+                s.timestampMs.isBetweenValues(fromMs, toMs),
+          ))
+          .get();
+
+  /// Live SMS keys that already have their inbox copy recorded.
+  Future<Set<String>> claimedEchoes() async {
+    final rows = await (select(
+      smsLog,
+    )..where((s) => s.status.equals('echo'))).get();
+    return {
+      for (final r in rows)
+        if (r.reason != null && r.reason!.startsWith('echo:'))
+          r.reason!.substring(5),
+    };
+  }
+
+  Future<int> setStatus(
+    String smsKey,
+    String status, {
+    String? reason,
+    String? txnId,
+  }) => (update(smsLog)..where((s) => s.smsKey.equals(smsKey))).write(
+    SmsLogCompanion(
+      status: Value(status),
+      reason: Value(reason),
+      txnId: Value(txnId),
+    ),
+  );
 }

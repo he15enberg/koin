@@ -1,5 +1,14 @@
 # Step 5: ingestion layer (SMS → engine → DB)
 
+> **As built:** `lib/ingestion/` = `sms_source.dart` (`SmsSource` + `TelephonySmsSource`), `sms_ingestor.dart`
+> (filter → skip known → pair live/inbox echoes → parse on an isolate → reconcile vs last 7 days → categorise →
+> one DB transaction), `background_sms_handler.dart`, `ingestion_service.dart` (import, catch-up, live).
+> Plugin: **`another_telephony`** (MIT). `easy_sms_receiver` (GPL-3.0) and `flutter_background_service` go in step 6.
+> **No foreground service:** the SMS_RECEIVED broadcast wakes a headless Dart handler even when the app is closed,
+> so there's no persistent notification and no Android 14/15 `dataSync` limits. Catch-up on app open covers anything missed.
+> Non-bank SMS are never stored. Verified locally: real inbox 6,386 SMS → 4,860 transactions, 743 duplicates,
+> identical ids/amounts/types/categories to the Python engine; a re-scan adds nothing.
+
 One module owns everything about getting SMS into the database. It's the only code that calls `koin_engine`.
 
 ## Layout

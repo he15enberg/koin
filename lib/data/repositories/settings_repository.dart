@@ -8,6 +8,7 @@ abstract final class SettingKeys {
   static const personalInfoCompleted = 'personal_info_completed';
   static const smsImportCompleted = 'sms_import_completed';
   static const needsReimport = 'needs_reimport';
+  static const lastInboxScanMs = 'last_inbox_scan_ms';
   static const userName = 'user_name';
   static const profileImagePath = 'profile_image_path';
   static const themeMode = 'theme_mode'; // system | light | dark
@@ -28,6 +29,12 @@ class SettingsRepository {
 
   Stream<bool> watchBool(String key, {bool fallback = false}) =>
       _db.settingsDao.watch(key).map((v) => _decode<bool>(v) ?? fallback);
+
+  Future<int?> getInt(String key) async =>
+      _decode<int>(await _db.settingsDao.read(key));
+
+  Future<void> setInt(String key, int value) =>
+      _db.settingsDao.write(key, jsonEncode(value));
 
   Future<String?> getString(String key) async =>
       _decode<String>(await _db.settingsDao.read(key));

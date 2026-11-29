@@ -180,4 +180,30 @@ class TransactionsDao extends DatabaseAccessor<KoinDatabase>
       ],
     );
   }
+
+  /// Removes a stored transaction that turned out to be a duplicate of [keepId], moving the user's edits
+  /// (category, notes, tags, excluded, location) to [keepId] when it has none of its own.
+  Future<void> mergeInto(String dropId, String keepId) => transaction(() async {
+    final drop = await (select(
+      transactions,
+    )..where((t) => t.txnId.equals(dropId))).getSingleOrNull();
+    final keep = await (select(
+      transactions,
+    )..where((t) => t.txnId.equals(keepId))).getSingleOrNull();
+    if (drop == null) return;
+    if (keep != null) {
+      await _patch(
+        keepId,
+        TransactionsCompanion(
+          categoryUser: Value(keep.categoryUser ?? drop.categoryUser),
+          notes: Value(keep.notes ?? drop.notes),
+          tags: Value(keep.tags == '[]' ? drop.tags : keep.tags),
+          excluded: Value(keep.excluded || drop.excluded),
+          lat: Value(keep.lat ?? drop.lat),
+          lng: Value(keep.lng ?? drop.lng),
+        ),
+      );
+    }
+    await (delete(transactions)..where((t) => t.txnId.equals(dropId))).go();
+  });
 }

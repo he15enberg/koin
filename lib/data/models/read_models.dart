@@ -69,6 +69,8 @@ class CategoryTotal {
 
 /// What happened to one SMS during ingestion. Stored in `sms_log.status`.
 abstract final class SmsStatus {
+  /// The inbox copy of an SMS already processed live (reason = `echo:<live sms key>`).
+  static const echo = 'echo';
   static const txn = 'txn';
   static const duplicate = 'duplicate';
   static const rejected = 'rejected';

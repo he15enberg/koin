@@ -35,8 +35,11 @@ if (r.isTransaction) {
 // a batch: dedupe (double SMS, same ref, card-payment pairs), bank fix for UPI-app SMS, self-transfers
 final rec = engine.reconcile(newTxns, existing: last7Days, ownNames: {'MY NAME'});
 
-// category: user rules > learned payee map > keywords > defaults
+// category: user rules > learned payee map > keywords > defaults (call after reconcile)
 final cat = engine.categorize(t, learned: {'swiggy': 'Food & Drinks'});
+
+// stable id of an SMS (equals the txnId of the transaction it produces)
+final key = smsKey(sms);
 ```
 
 ## Rules
