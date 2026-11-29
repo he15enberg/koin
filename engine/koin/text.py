@@ -8,6 +8,13 @@ from decimal import Decimal, InvalidOperation
 from typing import Optional
 
 MAX_BODY = 16 * 1024  # real SMS are < 2 KB; refuse pathological input
+# Indian bank SMS: all clock times are IST. Fixed offset, so results never depend on the machine timezone.
+IST = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
+
+
+def ist_from_ms(ts_ms: int) -> "_dt.datetime":
+    """Epoch ms -> naive IST datetime."""
+    return _dt.datetime.fromtimestamp(ts_ms / 1000, tz=IST).replace(tzinfo=None)
 
 
 def normalize(body: str) -> str:
@@ -90,7 +97,7 @@ def iso_date(d: Optional[str], t: Optional[str] = None) -> Optional[str]:
 def ms_to_iso(ts_ms: int) -> Optional[str]:
     if not ts_ms:
         return None
-    return _dt.datetime.fromtimestamp(ts_ms / 1000).isoformat(timespec="seconds")
+    return ist_from_ms(ts_ms).isoformat(timespec="seconds")
 
 
 # A loose date finder for the generic extractor.

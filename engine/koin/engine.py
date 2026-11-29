@@ -59,7 +59,8 @@ def _sanity_check_date(t: ParsedTransaction, ts_ms: int) -> ParsedTransaction:
         body_day = _dt.date.fromisoformat(t.txn_date[:10])
     except ValueError:
         return t
-    recv = _dt.datetime.fromtimestamp(ts_ms / 1000)
+    from .text import ist_from_ms
+    recv = ist_from_ms(ts_ms)
     if abs((body_day - recv.date()).days) > 7:
         t.txn_date, t.date_source = recv.isoformat(timespec="seconds"), "sms_timestamp_body_date_implausible"
     return t

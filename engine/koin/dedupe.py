@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from .models import ParsedTransaction, TxnType
-from .text import sender_parts
+from .text import IST, sender_parts
 
 WINDOW_S = 5 * 60
 PAIR_WINDOW_S = 10 * 60
@@ -41,7 +41,7 @@ def _ts(t: ParsedTransaction) -> float:
     if t.timestamp_ms:
         return t.timestamp_ms / 1000
     try:
-        return _dt.datetime.fromisoformat(t.txn_date).timestamp() if t.txn_date else 0.0
+        return _dt.datetime.fromisoformat(t.txn_date).replace(tzinfo=IST).timestamp() if t.txn_date else 0.0
     except ValueError:
         return 0.0
 
