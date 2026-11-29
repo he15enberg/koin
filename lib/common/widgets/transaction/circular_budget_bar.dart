@@ -1,6 +1,7 @@
 import 'package:dashed_circular_progress_bar/dashed_circular_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/features/home/controllers/home_controller.dart';
 import 'package:koin/features/transactions/controllers/transaction_controller.dart';
@@ -29,7 +30,7 @@ class KCircularBudgetProgress extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 TextSpan(
-                  text: 'July',
+                  text: DateFormat('MMMM').format(DateTime.now()),
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
@@ -71,8 +72,8 @@ class KCircularBudgetProgress extends StatelessWidget {
                         const SizedBox(height: 5),
                         Obx(
                           () => Text(
-                            Formatters.formatToRupees(
-                              transactionController.currentMonthSpend.value,
+                            Formatters.money(
+                              transactionController.monthSpendMinor,
                             ),
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
@@ -90,7 +91,13 @@ class KCircularBudgetProgress extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                const Text('Income (Jun)\n \$25,000'),
+                Obx(
+                  () => Text(
+                    'Income (${DateFormat('MMM').format(DateTime(transactionController.lastMonth.year, transactionController.lastMonth.month))})\n'
+                    '${Formatters.money(transactionController.lastMonthTotals.value.creditMinor)}',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
                 Container(
                   width: 1,
                   height: 30,

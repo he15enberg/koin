@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
-import 'package:koin/data/local/models/transaction_model.dart';
+import 'package:koin/core/categories.dart';
 import 'package:koin/utils/constants/colors.dart';
-import 'package:koin/utils/formatters/formatters.dart';
 
 class KTransactionBox extends StatelessWidget {
   final String date;
   final String merchantName;
   final String visitsText;
-  final TransactionType smsType;
+  final bool isDebit;
   final String amount;
-  final String category;
+  final AppCategory category;
   final bool isDark;
 
   const KTransactionBox({
@@ -19,7 +17,7 @@ class KTransactionBox extends StatelessWidget {
     required this.date,
     required this.merchantName,
     required this.visitsText,
-    required this.smsType,
+    required this.isDebit,
     required this.amount,
     required this.category,
     required this.isDark,
@@ -83,11 +81,7 @@ class KTransactionBox extends StatelessWidget {
             children: [
               KSimpleCircularIconButton(
                 iconsize: 15,
-                icon: smsType == TransactionType.credit
-                    ? Icons.south_west
-                    : smsType == TransactionType.debit
-                    ? Icons.north_east
-                    : Icons.close,
+                icon: isDebit ? Icons.north_east : Icons.south_west,
               ),
               Text(amount, style: Theme.of(context).textTheme.headlineLarge),
             ],
@@ -106,16 +100,14 @@ class KTransactionBox extends StatelessWidget {
                 KSimpleCircularIconButton(
                   padding: 5,
                   iconsize: 20,
-                  icon: Formatters.getCategoryInfo(category)['icon'],
-                  backgroundColor: Formatters.getCategoryInfo(
-                    category,
-                  )['color'],
+                  icon: category.icon,
+                  backgroundColor: category.color,
                   iconColor: Colors.white,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 7.5),
                   child: Text(
-                    (category.isNotEmpty ? category.capitalize : 'Unknown')!,
+                    category.name,
                     style: Theme.of(context).textTheme.titleLarge!,
                   ),
                 ),

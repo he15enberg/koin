@@ -1,4 +1,5 @@
 import '../db/app_database.dart';
+import 'ist_month.dart';
 
 /// A stored transaction plus the category the UI should show.
 ///
@@ -17,8 +18,17 @@ class TransactionView {
   String get id => row.txnId;
   bool get isDebit => row.direction == 'debit';
   int get amountMinor => row.amountMinor;
-  DateTime get at =>
-      DateTime.fromMillisecondsSinceEpoch(row.txnAt, isUtc: true);
+
+  /// When it happened, in the phone's local time.
+  DateTime get at => DateTime.fromMillisecondsSinceEpoch(row.txnAt);
+
+  /// Payee to show: clean name, else the UPI handle, else 'Unknown'.
+  String get displayName {
+    final p = row.payee?.trim();
+    if (p != null && p.isNotEmpty) return p;
+    final v = row.vpa?.trim();
+    return (v != null && v.isNotEmpty) ? v : 'Unknown';
+  }
 }
 
 /// Where a shown category came from.
@@ -65,6 +75,32 @@ class CategoryTotal {
   @override
   String toString() =>
       'CategoryTotal($category, ${isDebit ? 'debit' : 'credit'}, $totalMinor, x$count)';
+}
+
+/// Spend and income in one IST month, in paise.
+class MonthTotal {
+  const MonthTotal({
+    required this.month,
+    required this.debitMinor,
+    required this.creditMinor,
+  });
+
+  final IstMonth month;
+  final int debitMinor;
+  final int creditMinor;
+}
+
+/// Spend at one payee over a period, in paise.
+class PayeeTotal {
+  const PayeeTotal({
+    required this.name,
+    required this.totalMinor,
+    required this.count,
+  });
+
+  final String name;
+  final int totalMinor;
+  final int count;
 }
 
 /// What happened to one SMS during ingestion. Stored in `sms_log.status`.

@@ -25,6 +25,14 @@ class TransactionRepository {
   Stream<List<CategoryTotal>> watchCategoryTotals(IstMonth m) =>
       _db.transactionsDao.watchCategoryTotals(m.startMs, m.endMs);
 
+  Stream<List<MonthTotal>> watchMonthlyTotals() =>
+      _db.transactionsDao.watchMonthlyTotals();
+
+  Stream<List<PayeeTotal>> watchPayeeTotals(IstMonth m) =>
+      _db.transactionsDao.watchPayeeTotals(m.startMs, m.endMs);
+
+  Future<int> visitCount(String id) => _db.transactionsDao.visitCount(id);
+
   /// Sets this transaction's category. With [remember], every past and future transaction with the same payee
   /// shows [category] too (unless the user picked something else for it).
   Future<void> setCategory(

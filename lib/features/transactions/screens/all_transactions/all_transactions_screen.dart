@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:intl/intl.dart';
 import 'package:koin/common/styles/tab_indicator.dart';
 import 'package:koin/common/widgets/appbar/screen_appbar.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
@@ -10,8 +11,25 @@ import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
-class AllTransactionsScreen extends StatelessWidget {
+class AllTransactionsScreen extends StatefulWidget {
   const AllTransactionsScreen({super.key});
+
+  @override
+  State<AllTransactionsScreen> createState() => _AllTransactionsScreenState();
+}
+
+class _AllTransactionsScreenState extends State<AllTransactionsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Get.put(AllTransactionsController());
+  }
+
+  @override
+  void dispose() {
+    Get.delete<AllTransactionsController>();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +59,12 @@ class AllTransactionsScreen extends StatelessWidget {
                           child: Row(
                             children: [
                               Text(
-                                'Jul',
+                                DateFormat('MMM yyyy').format(
+                                  DateTime(
+                                    controller.selectedMonth.value.year,
+                                    controller.selectedMonth.value.month,
+                                  ),
+                                ),
                                 style: Theme.of(
                                   context,
                                 ).textTheme.labelMedium!.copyWith(fontSize: 14),
@@ -92,7 +115,10 @@ class AllTransactionsScreen extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   child: Container(
                     height: 150,
-                    width: controller.availableMonths.length * 50.0,
+                    width: (controller.months.length * 50.0).clamp(
+                      HelperFunctions.screenWidth(),
+                      double.infinity,
+                    ),
                     padding: const EdgeInsets.all(16),
                     child: Obx(
                       () => BarChart(
@@ -108,17 +134,14 @@ class AllTransactionsScreen extends StatelessWidget {
                                     final index = barTouchResponse!
                                         .spot!
                                         .touchedBarGroupIndex;
-                                    final month = controller
-                                        .availableMonths
-                                        .reversed
+                                    final month = controller.months.reversed
                                         .toList()[index];
-                                    // Change selected month
-                                    controller.changeMonth(month['key']);
+                                    controller.changeMonth(month.month);
                                   }
                                 },
                           ),
 
-                          barGroups: controller.availableMonths.reversed
+                          barGroups: controller.months.reversed
                               .toList()
                               .asMap()
                               .entries
@@ -127,14 +150,14 @@ class AllTransactionsScreen extends StatelessWidget {
                                 final month = entry.value;
                                 final isSelected =
                                     controller.selectedMonth.value ==
-                                    month['key'];
+                                    month.month;
 
                                 return BarChartGroupData(
                                   x: index,
                                   barRods: [
                                     BarChartRodData(
                                       borderRadius: BorderRadius.circular(5),
-                                      toY: month['debit_total'],
+                                      toY: month.debitMinor / 100,
                                       color: isSelected
                                           ? AppColors.primary
                                           : AppColors.primary.withValues(
@@ -153,12 +176,15 @@ class AllTransactionsScreen extends StatelessWidget {
                               sideTitles: SideTitles(
                                 showTitles: true,
                                 getTitlesWidget: (value, meta) {
-                                  final month = controller
-                                      .availableMonths
-                                      .reversed
-                                      .toList()[value.toInt()];
+                                  final m = controller.months.reversed
+                                      .toList()[value.toInt()]
+                                      .month;
                                   return Text(
-                                    month['month'],
+                                    DateFormat(
+                                      m.year == DateTime.now().year
+                                          ? 'MMM'
+                                          : "MMM''yy",
+                                    ).format(DateTime(m.year, m.month)),
                                     style: const TextStyle(fontSize: 12),
                                   );
                                 },
@@ -168,14 +194,10 @@ class AllTransactionsScreen extends StatelessWidget {
                               sideTitles: SideTitles(
                                 showTitles: true,
                                 getTitlesWidget: (value, meta) {
-                                  final month = controller
-                                      .availableMonths
-                                      .reversed
+                                  final month = controller.months.reversed
                                       .toList()[value.toInt()];
                                   return Text(
-                                    Formatters.formatAmountToKRupees(
-                                      month['debit_total'],
-                                    ),
+                                    Formatters.shortMoney(month.debitMinor),
                                     style: const TextStyle(
                                       fontSize: 10,
                                       color: Colors.grey,
@@ -218,17 +240,13 @@ class AllTransactionsScreen extends StatelessWidget {
               unselectedLabelStyle: Theme.of(
                 context,
               ).textTheme.labelMedium!.copyWith(fontSize: 13),
-              tabs: controller.tabs
-                  .map((tab) => Tab(text: tab['name'] as String))
-                  .toList(),
+              tabs: controller.tabs.map((tab) => Tab(text: tab.name)).toList(),
             ),
             Expanded(
               child: TabBarView(
-                children: controller.tabs.map((label) {
-                  return SingleChildScrollView(
-                    child: label['section'] as Widget,
-                  );
-                }).toList(),
+                children: controller.tabs
+                    .map((tab) => SingleChildScrollView(child: tab.section))
+                    .toList(),
               ),
             ),
           ],

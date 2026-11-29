@@ -1,42 +1,45 @@
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
+import 'package:get/get.dart';
 import 'package:koin/common/widgets/appbar/screen_appbar.dart';
-import 'package:koin/services/sms_engine/bank_directory.dart';
+import 'package:koin/common/widgets/bank_logo.dart';
+import 'package:koin/core/bank_brands.dart';
+import 'package:koin/data/db/app_database.dart';
+import 'package:koin/data/repositories/account_repository.dart';
 import 'package:koin/utils/constants/colors.dart';
+import 'package:koin/utils/formatters/formatters.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
 
+/// Every account / card detected from SMS.
 class BankListScreen extends StatelessWidget {
   const BankListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final repo = Get.find<AccountRepository>();
 
     return Scaffold(
-      appBar: const KScreenAppBar(text: 'All Banks'),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Text(
-                "We've detected these banks from your SMS for tracking transactions. Edit if anything looks off! ",
-                style: Theme.of(context).textTheme.labelMedium,
+      appBar: const KScreenAppBar(text: 'Accounts'),
+      body: StreamBuilder<List<AccountRow>>(
+        stream: repo.watchAll(includeHidden: true),
+        builder: (context, snap) {
+          final accounts = snap.data ?? const <AccountRow>[];
+          return ListView(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Text(
+                  "We've detected these accounts from your SMS.",
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
               ),
-            ),
-            const SizedBox(height: 10),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: bankInfoList.length,
-              itemBuilder: (context, index) {
-                final bank = bankInfoList[index];
-                return Container(
+              const SizedBox(height: 10),
+              for (final a in accounts)
+                Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 15,
                     vertical: 7.5,
                   ),
-
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
@@ -50,55 +53,39 @@ class BankListScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
-                          color: bank.lightColor,
+                          color:
+                              BankBrands.of(a.bank)?.lightColor ??
+                              AppColors.softGrey,
                           borderRadius: BorderRadius.circular(5),
                         ),
-                        child: Image.asset(height: 50, width: 50, bank.image),
+                        child: KBankLogo(bank: a.bank, size: 50),
                       ),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              bank.name,
+                              a.displayName ?? a.bank,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                             Text(
-                              bank.code,
+                              '${a.kind == 'card' ? 'Card' : 'A/c'} xx${a.accountLast4}',
                               style: Theme.of(context).textTheme.bodyMedium!
                                   .copyWith(color: AppColors.darkGrey),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(
-                        Iconsax.edit,
-                        size: 20,
-                        color: AppColors.darkGrey,
-                      ),
+                      if (a.latestBalanceMinor != null)
+                        Text(Formatters.money(a.latestBalanceMinor!)),
                     ],
                   ),
-                );
-                // return ListTile(
-                //   leading: CircleAvatar(
-                //     backgroundColor: bank.lightColor,
-                //     child: Text(
-                //       bank.code.substring(0, 2),
-                //       style: TextStyle(
-                //         color: bank.dominantColor,
-                //         fontWeight: FontWeight.bold,
-                //       ),
-                //     ),
-                //   ),
-                //   title: Text(bank.name),
-                //   subtitle: Text(bank.code),
-                // );
-              },
-            ),
-          ],
-        ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

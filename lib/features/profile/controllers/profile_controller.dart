@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:get/get.dart';
-import 'package:koin/data/local/repositories/settings_repository.dart';
+import 'package:koin/data/services/settings_service.dart';
 
 class ProfileController extends GetxController {
   static ProfileController get instance => Get.find();
@@ -17,9 +17,9 @@ class ProfileController extends GetxController {
   }
 
   Future<void> _loadProfile() async {
-    final settings = SettingsRepository.instance.settings.value;
+    final settings = SettingsService.instance.value;
 
-    username.value = settings.username ?? '';
+    username.value = settings.userName ?? '';
     phoneNumber.value = settings.phoneNumber ?? '';
 
     if (settings.profileImagePath != null) {

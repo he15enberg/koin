@@ -7,15 +7,16 @@ the axio app (light + dark themes), but with Koin's own branding. For personal u
 
 ## Stack
 - Flutter / Dart, GetX (state, navigation, DI)
-- SQLite + drift (ORM), SQLCipher encryption
+- SQLite + drift (ORM), encrypted with SQLite3MultipleCiphers (key in Android Keystore)
 - `packages/koin_engine`: pure Dart SMS parser engine (no Flutter, no DB)
 
 ## Structure
 ```
 packages/koin_engine/   SMS → transactions, bills, balances (separate module, own tests)
-lib/core/               theme, design tokens, constants, utils, logger
+lib/core/               app registries (categories, bank brands); theme/tokens move here in the redesign
+lib/utils/              constants, theme, formatters, helpers, logger (legacy location)
 lib/data/               drift tables, DAOs, repositories (the only code that touches the DB)
-lib/ingestion/          SMS import / live listener / background service → engine → repositories
+lib/ingestion/          SMS import / live listener / background handler → engine → DB
 lib/features/<name>/    screens/, widgets/, controllers/ per feature
 lib/common/             shared widgets (K-prefixed)
 ```

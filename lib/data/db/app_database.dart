@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/common.dart' show CommonDatabase;
 
 import 'daos/accounts_dao.dart';
@@ -40,19 +44,25 @@ class KoinDatabase extends _$KoinDatabase {
   KoinDatabase(super.executor);
 
   /// Opens the encrypted database file. [hexKey] is a 64-char hex string (256-bit key) from [DbKeyStore].
-  /// The UI and the background SMS service share one connection across isolates.
-  factory KoinDatabase.open({required String hexKey, String name = fileName}) {
+  /// The UI and the background SMS handler share one connection across isolates.
+  factory KoinDatabase.open({required String hexKey}) {
     assert(_hex64.hasMatch(hexKey), 'hexKey must be 64 hex characters');
     return KoinDatabase(
       driftDatabase(
-        name: name,
+        name: fileName,
         native: DriftNativeOptions(
           shareAcrossIsolates: true,
+          databasePath: () async => (await file()).path,
           setup: (db) => applyKey(db, hexKey),
         ),
       ),
     );
   }
+
+  /// The database file (app-private storage).
+  static Future<File> file() async => File(
+    p.join((await getApplicationSupportDirectory()).path, '$fileName.sqlite'),
+  );
 
   static const fileName = 'koin_v2';
   static final _hex64 = RegExp(r'^[0-9a-f]{64}$');

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 import 'package:koin/common/widgets/loaders.dart';
-import 'package:koin/data/local/repositories/settings_repository.dart';
+import 'package:koin/data/services/settings_service.dart';
 import 'package:koin/features/onboarding/screens/permissions/notification_permission.dart';
 import 'package:koin/features/onboarding/screens/sms_data/sms_data.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -12,9 +12,9 @@ class PermissionsController extends GetxController {
 
   /// SMS
   Future<void> requestSmsPermission() async {
-    final settings = SettingsRepository.instance.settings.value;
+    final settings = SettingsService.instance.value;
 
-    if (settings.smsContactGranted) {
+    if (settings.smsPermissionGranted) {
       unawaited(Get.to(() => const NotificationPermissionScreen()));
       return;
     }
@@ -22,19 +22,18 @@ class PermissionsController extends GetxController {
     final smsGranted = await _request(Permission.sms, 'SMS');
     if (!smsGranted) return;
 
-    SettingsRepository.instance.settings.update((val) {
-      val?.smsContactGranted = true;
-    });
-    await SettingsRepository.instance.save();
+    await SettingsService.instance.update(
+      (s) => s.copyWith(smsPermissionGranted: true),
+    );
 
     unawaited(Get.to(() => const NotificationPermissionScreen()));
   }
 
   /// Notification
   Future<void> requestNotificationPermission() async {
-    final settings = SettingsRepository.instance.settings.value;
+    final settings = SettingsService.instance.value;
 
-    if (settings.notificationGranted) {
+    if (settings.notificationPermissionGranted) {
       unawaited(Get.offAll(() => const SmsDataScreen()));
       return;
     }
@@ -42,10 +41,9 @@ class PermissionsController extends GetxController {
     final granted = await _request(Permission.notification, 'Notification');
     if (!granted) return;
 
-    SettingsRepository.instance.settings.update((val) {
-      val?.notificationGranted = true;
-    });
-    await SettingsRepository.instance.save();
+    await SettingsService.instance.update(
+      (s) => s.copyWith(notificationPermissionGranted: true),
+    );
 
     unawaited(Get.offAll(() => const SmsDataScreen()));
   }

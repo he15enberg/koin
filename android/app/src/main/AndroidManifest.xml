@@ -5,9 +5,6 @@
     <uses-permission android:name="android.permission.READ_SMS" />
     <!-- Notifications (for Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Background SMS Reciever -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Added by the SMS plugin; location is requested later with the location feature, not now. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
     <application

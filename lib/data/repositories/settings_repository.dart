@@ -10,6 +10,10 @@ abstract final class SettingKeys {
   static const needsReimport = 'needs_reimport';
   static const lastInboxScanMs = 'last_inbox_scan_ms';
   static const userName = 'user_name';
+  static const phoneNumber = 'phone_number';
+  static const smsPermissionGranted = 'sms_permission_granted';
+  static const notificationPermissionGranted =
+      'notification_permission_granted';
   static const profileImagePath = 'profile_image_path';
   static const themeMode = 'theme_mode'; // system | light | dark
   static const locationTagging = 'location_tagging';

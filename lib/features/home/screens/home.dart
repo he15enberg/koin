@@ -7,7 +7,6 @@ import 'package:koin/common/widgets/transaction/circular_budget_bar.dart';
 import 'package:koin/common/widgets/transaction/transactions_listview.dart';
 import 'package:koin/features/home/screens/widgets/accounts.dart';
 import 'package:koin/features/home/screens/widgets/dues_reminders.dart';
-import 'package:koin/features/transactions/controllers/all_transactions_controller.dart';
 import 'package:koin/features/transactions/controllers/transaction_controller.dart';
 import 'package:koin/utils/constants/colors.dart';
 import 'package:koin/utils/helpers/helper_functions.dart';
@@ -19,9 +18,6 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
     final transactionController = TransactionController.instance;
-    Get.put(
-      AllTransactionsController(),
-    ); // registers it for the Trends / Categories buttons
 
     return Scaffold(
       appBar: const KHomeAppBar(),
@@ -54,8 +50,8 @@ class HomeScreen extends StatelessWidget {
                   Obx(
                     () => KTransactionsListView(
                       itemCount: 5,
-                      transactions:
-                          transactionController.currentMonthTransactions,
+                      transactions: transactionController.monthTransactions
+                          .toList(),
                       isLoading: transactionController.isLoading.value,
                     ),
                   ),

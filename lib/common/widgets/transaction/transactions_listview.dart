@@ -4,7 +4,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:koin/common/widgets/button/section_expand_button.dart';
 import 'package:koin/common/widgets/button/simple_circular_icon_button.dart';
 import 'package:koin/common/widgets/button/utility_icon_button.dart';
-import 'package:koin/data/local/models/transaction_model.dart';
+import 'package:koin/core/categories.dart';
+import 'package:koin/data/models/read_models.dart';
 import 'package:koin/features/transactions/screens/all_transactions/all_transactions_screen.dart';
 import 'package:koin/features/transactions/screens/transaction_screen.dart';
 import 'package:koin/utils/constants/colors.dart';
@@ -20,13 +21,18 @@ class KTransactionsListView extends StatelessWidget {
     this.isSectionExpandButtonNeeded = true,
   });
   final bool isSectionExpandButtonNeeded;
+
+  /// Show at most this many rows.
   final int? itemCount;
-  final RxList<TransactionModel> transactions;
+  final List<TransactionView> transactions;
   final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final count = itemCount == null
+        ? transactions.length
+        : (itemCount! < transactions.length ? itemCount! : transactions.length);
 
     return Container(
       decoration: BoxDecoration(
@@ -55,30 +61,31 @@ class KTransactionsListView extends StatelessWidget {
           if (isLoading)
             const Center(child: CircularProgressIndicator())
           else if (transactions.isEmpty)
-            const Center(child: Text('No transactions found'))
+            const Padding(
+              padding: EdgeInsets.all(15),
+              child: Center(child: Text('No transactions found')),
+            )
           else
             ListView.builder(
-              itemCount: itemCount ?? transactions.length,
+              itemCount: count,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
-                final transaction = transactions[index];
+                final t = transactions[index];
+                final category = AppCategories.of(
+                  t.category,
+                  isDebit: t.isDebit,
+                );
 
                 return GestureDetector(
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          TransactionScreen(transaction: transaction),
-                    ),
-                  ),
+                  onTap: () => Get.to(() => TransactionScreen(id: t.id)),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       vertical: 10,
                       horizontal: 15,
                     ),
                     decoration: BoxDecoration(
-                      border: index == ((itemCount ?? transactions.length) - 1)
+                      border: index == count - 1
                           ? null
                           : Border(
                               bottom: BorderSide(
@@ -93,12 +100,8 @@ class KTransactionsListView extends StatelessWidget {
                         KSimpleCircularIconButton(
                           padding: 5,
                           iconsize: 20,
-                          icon: Formatters.getCategoryInfo(
-                            transaction.category,
-                          )['icon'],
-                          backgroundColor: Formatters.getCategoryInfo(
-                            transaction.category,
-                          )['color'],
+                          icon: category.icon,
+                          backgroundColor: category.color,
                           iconColor: Colors.white,
                         ),
                         Expanded(
@@ -107,9 +110,7 @@ class KTransactionsListView extends StatelessWidget {
                               horizontal: 10.0,
                             ),
                             child: Text(
-                              transaction.merchantName.isEmpty
-                                  ? 'Unknown Merchant'
-                                  : transaction.merchantName,
+                              t.displayName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -121,27 +122,20 @@ class KTransactionsListView extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  Formatters.formatToRupees(transaction.amount),
+                                  Formatters.money(t.amountMinor),
                                   style: Theme.of(context).textTheme.bodyLarge,
                                 ),
                                 const SizedBox(width: 5),
                                 KSimpleCircularIconButton(
                                   iconsize: 15,
-                                  icon:
-                                      transaction.smsType ==
-                                          TransactionType.credit
-                                      ? Icons.south_west
-                                      : transaction.smsType ==
-                                            TransactionType.debit
+                                  icon: t.isDebit
                                       ? Icons.north_east
-                                      : Icons.close,
+                                      : Icons.south_west,
                                 ),
                               ],
                             ),
                             Text(
-                              Formatters.formatToShortDate(
-                                transaction.dateTime,
-                              ),
+                              Formatters.formatToShortDate(t.at),
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                           ],
@@ -153,16 +147,10 @@ class KTransactionsListView extends StatelessWidget {
               },
             ),
 
-          isSectionExpandButtonNeeded
-              ? KSectionExpandButton(
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const AllTransactionsScreen(),
-                    ),
-                  ),
-                )
-              : Container(),
+          if (isSectionExpandButtonNeeded)
+            KSectionExpandButton(
+              onTap: () => Get.to(() => const AllTransactionsScreen()),
+            ),
           const SizedBox(height: 5),
         ],
       ),

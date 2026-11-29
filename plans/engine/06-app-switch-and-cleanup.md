@@ -1,5 +1,13 @@
 # Step 6: switch the app to the new data and delete the old engine
 
+> **As built:** `lib/bootstrap.dart` opens the encrypted DB (recreated if the key is lost) and registers
+> repositories, `SettingsService` (reactive `AppSettings`) and `IngestionService`. `LegacyImport` copies the old
+> `koin.db` settings once (forcing a fresh SMS import) and deletes it. Home, all-transactions (month chart,
+> categories, merchants), detail (notes + "Expense" = counted toggle), accounts, dues and the Trends tab read live
+> repository streams; totals are SQL. Registries: `lib/core/categories.dart`, `lib/core/bank_brands.dart`.
+> Deleted: `lib/services/sms_engine`, `lib/data/local`, `sms-parser/`, `sqflite`, `flutter_sms_inbox`,
+> `easy_sms_receiver`, `flutter_background_service`, FOREGROUND_SERVICE / WAKE_LOCK permissions.
+
 Re-wire the existing screens to the new repositories and models (a functional switch only; the visual redesign
 happens screen by screen later), then delete everything old.
 

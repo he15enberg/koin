@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:koin/data/local/app_database.dart';
-import 'package:koin/data/local/repositories/settings_repository.dart';
-import 'package:koin/data/local/repositories/transaction_repository.dart';
+import 'package:koin/bootstrap.dart';
 import 'package:koin/features/onboarding/controllers/splash_controller.dart';
-import 'package:koin/features/transactions/controllers/transaction_controller.dart';
 import 'package:koin/utils/logging/logger.dart';
 
 import 'app.dart';
@@ -15,35 +12,16 @@ Future<void> main() async {
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent, // Transparent
-      statusBarIconBrightness:
-          Brightness.dark, // Icons color for light background
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
     ),
   );
 
   try {
-    // Database + repositories, in dependency order
-    if (!Get.isRegistered<AppDatabase>()) {
-      await Get.putAsync(() => AppDatabase().init(), permanent: true);
-    }
-    if (!Get.isRegistered<SettingsRepository>()) {
-      await Get.putAsync(() => SettingsRepository().init(), permanent: true);
-    }
-    if (!Get.isRegistered<TransactionRepository>()) {
-      Get.put(TransactionRepository(), permanent: true);
-    }
-
-    // Initialize controllers only once
-    if (!Get.isRegistered<TransactionController>()) {
-      Get.put(TransactionController(), permanent: true);
-    }
-    if (!Get.isRegistered<SplashController>()) {
-      Get.put(SplashController(), permanent: true);
-    }
-
-    AppLogger.debug('App initialization completed');
-  } catch (e) {
-    AppLogger.error('Error during app initialization: $e');
+    await AppBootstrap.init();
+    Get.put(SplashController(), permanent: true);
+  } catch (e, st) {
+    AppLogger.error('App initialization failed', e, st);
   }
 
   runApp(const App());

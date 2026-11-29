@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../models/ist_month.dart';
 import '../../models/read_models.dart';
 import '../app_database.dart';
 import '../tables/other_tables.dart';
@@ -206,4 +207,70 @@ class TransactionsDao extends DatabaseAccessor<KoinDatabase>
     }
     await (delete(transactions)..where((t) => t.txnId.equals(dropId))).go();
   });
+
+  /// Spend and income per IST month (newest first), for the month bar chart.
+  Stream<List<MonthTotal>> watchMonthlyTotals() =>
+      customSelect(
+        "SELECT strftime('%Y-%m', txn_at / 1000 + 19800, 'unixepoch') AS ym, "
+        "SUM(CASE WHEN direction = 'debit' THEN amount_minor ELSE 0 END) AS debit, "
+        "SUM(CASE WHEN direction = 'credit' THEN amount_minor ELSE 0 END) AS credit "
+        "FROM transactions WHERE excluded = 0 AND type <> 'TRANSFER' "
+        'GROUP BY ym ORDER BY ym DESC',
+        readsFrom: {transactions},
+      ).watch().map(
+        (rows) => [
+          for (final r in rows)
+            MonthTotal(
+              month: IstMonth(
+                int.parse(r.read<String>('ym').substring(0, 4)),
+                int.parse(r.read<String>('ym').substring(5, 7)),
+              ),
+              debitMinor: r.read<int?>('debit') ?? 0,
+              creditMinor: r.read<int?>('credit') ?? 0,
+            ),
+        ],
+      );
+
+  /// Spend per payee over a period, most visits first.
+  Stream<List<PayeeTotal>> watchPayeeTotals(int fromMs, int toMs) {
+    final name = coalesce([
+      transactions.payee,
+      transactions.vpa,
+      const Constant('Unknown'),
+    ]);
+    final sum = transactions.amountMinor.sum();
+    final n = transactions.txnId.count();
+    final q = selectOnly(transactions)
+      ..addColumns([name, sum, n])
+      ..where(
+        _counted &
+            _inRange(fromMs, toMs) &
+            transactions.direction.equals('debit'),
+      )
+      ..groupBy([name])
+      ..orderBy([OrderingTerm.desc(n), OrderingTerm.desc(sum)]);
+    return q.watch().map(
+      (rows) => [
+        for (final r in rows)
+          PayeeTotal(
+            name: r.read(name)!,
+            totalMinor: r.read(sum) ?? 0,
+            count: r.read(n) ?? 0,
+          ),
+      ],
+    );
+  }
+
+  /// How many counted debits went to the payee of [txnId] (all time).
+  Future<int> visitCount(String txnId) async {
+    final row = await (select(
+      transactions,
+    )..where((t) => t.txnId.equals(txnId))).getSingleOrNull();
+    if (row?.payeeKey == null) return 0;
+    final n = transactions.txnId.count();
+    final q = selectOnly(transactions)
+      ..addColumns([n])
+      ..where(transactions.payeeKey.equals(row!.payeeKey!) & _counted);
+    return (await q.getSingle()).read(n) ?? 0;
+  }
 }

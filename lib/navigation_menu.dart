@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:intl/intl.dart';
 import 'package:koin/common/widgets/charts/monthly_bar_chart.dart';
 import 'package:koin/common/widgets/dummy_screen.dart';
 import 'package:koin/features/home/screens/home.dart';
 import 'package:koin/features/profile/screens/profile.dart';
+import 'package:koin/features/transactions/controllers/transaction_controller.dart';
 
 import 'utils/constants/colors.dart';
 import 'utils/helpers/helper_functions.dart';
@@ -47,55 +49,31 @@ class NavigationMenu extends StatelessWidget {
   }
 }
 
-final List<Map<String, dynamic>> monthlyData = [
-  {'month': 'Jan', 'amount': 1800.0},
-  {'month': 'Feb', 'amount': 2200.0},
-  {'month': 'Mar', 'amount': 1500.0},
-  {'month': 'Apr', 'amount': 2563.0},
-  {'month': 'May', 'amount': 3100.0},
-  {'month': 'Jun', 'amount': 1950.0},
-  {'month': 'Jul', 'amount': 2750.0},
-  {'month': 'Aug', 'amount': 2900.0},
-  {'month': 'Sep', 'amount': 3300.0},
-  {'month': 'Oct', 'amount': 2100.0},
-  {'month': 'Nov', 'amount': 2400.0},
-  {'month': 'Dec', 'amount': 3000.0},
-  {'month': 'Jun', 'amount': 1950.0},
-  {'month': 'Jul', 'amount': 2750.0},
-  {'month': 'Aug', 'amount': 2900.0},
-  {'month': 'Sep', 'amount': 3300.0},
-  {'month': 'Oct', 'amount': 2100.0},
-  {'month': 'Nov', 'amount': 2400.0},
-  {'month': 'Dec', 'amount': 3000.0},
-  {'month': 'Jun', 'amount': 1950.0},
-  {'month': 'Jul', 'amount': 2750.0},
-  {'month': 'Aug', 'amount': 2900.0},
-  {'month': 'Sep', 'amount': 3300.0},
-  {'month': 'Oct', 'amount': 2100.0},
-  {'month': 'Nov', 'amount': 2400.0},
-  {'month': 'Dec', 'amount': 3000.0},
-  {'month': 'Jun', 'amount': 1950.0},
-  {'month': 'Jul', 'amount': 2750.0},
-  {'month': 'Aug', 'amount': 2900.0},
-  {'month': 'Sep', 'amount': 3300.0},
-  {'month': 'Oct', 'amount': 2100.0},
-  {'month': 'Nov', 'amount': 2400.0},
-  {'month': 'Dec', 'amount': 3000.0},
-  {'month': 'Jun', 'amount': 1950.0},
-  {'month': 'Jul', 'amount': 2750.0},
-  {'month': 'Aug', 'amount': 2900.0},
-  {'month': 'Sep', 'amount': 3300.0},
-  {'month': 'Oct', 'amount': 2100.0},
-  {'month': 'Nov', 'amount': 2400.0},
-  {'month': 'Dec', 'amount': 3000.0},
-];
-
 class NavigationController extends GetxController {
   static NavigationController get instance => Get.find();
   final Rx<int> selectedIndex = 0.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    Get.put(TransactionController());
+  }
+
   final screens = [
     const HomeScreen(),
-    MonthlyBarChart(data: monthlyData),
+    Obx(
+      () => MonthlyBarChart(
+        data: [
+          for (final m in TransactionController.instance.months.reversed)
+            {
+              'month': DateFormat(
+                'MMM',
+              ).format(DateTime(m.month.year, m.month.month)),
+              'amount': m.debitMinor / 100,
+            },
+        ],
+      ),
+    ),
     const DummyScreen(),
     const ProfileScreen(),
   ];

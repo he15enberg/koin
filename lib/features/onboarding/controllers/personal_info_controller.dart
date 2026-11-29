@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:koin/data/local/repositories/settings_repository.dart';
+import 'package:koin/data/services/settings_service.dart';
 import 'package:koin/features/onboarding/screens/permissions/sms_permission.dart';
 
 class PersonalInfoController extends GetxController {
@@ -27,17 +27,14 @@ class PersonalInfoController extends GetxController {
 
   Future<void> submit() async {
     if (formKey.currentState!.validate()) {
-      final service = SettingsRepository.instance;
-
-      // Update settings row
-      service.settings.update((val) {
-        val?.username = usernameController.text;
-        val?.phoneNumber = phoneNumberController.text;
-        val?.profileImagePath = profileImageFile.value?.path;
-        val?.personalInfoCompleted = true;
-      });
-
-      await service.save();
+      await SettingsService.instance.update(
+        (s) => s.copyWith(
+          userName: usernameController.text.trim(),
+          phoneNumber: phoneNumberController.text.trim(),
+          profileImagePath: profileImageFile.value?.path,
+          personalInfoCompleted: true,
+        ),
+      );
 
       // Go to permissions screen
       unawaited(Get.offAll(() => const SmsPermissionScreen()));

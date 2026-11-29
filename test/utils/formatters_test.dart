@@ -1,19 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koin/core/bank_brands.dart';
+import 'package:koin/core/categories.dart';
 import 'package:koin/utils/formatters/formatters.dart';
 
 void main() {
-  group('formatToRupees', () {
+  group('money (paise)', () {
     test('uses Indian digit grouping and no decimals', () {
-      expect(Formatters.formatToRupees(1234567), '₹12,34,567');
-      expect(Formatters.formatToRupees(0), '₹0');
+      expect(Formatters.money(123456700), '₹12,34,567');
+      expect(Formatters.money(0), '₹0');
+      expect(Formatters.money(25050), '₹251'); // rounded
+    });
+    test('exact shows paise only when there are any', () {
+      expect(Formatters.money(25050, exact: true), '₹250.50');
+      expect(Formatters.money(25000, exact: true), '₹250');
     });
   });
 
-  group('formatAmountToKRupees', () {
+  group('shortMoney', () {
     test('short labels for charts', () {
-      expect(Formatters.formatAmountToKRupees(950), '950');
-      expect(Formatters.formatAmountToKRupees(1500), '1.5k');
-      expect(Formatters.formatAmountToKRupees(250000), '2.5L');
+      expect(Formatters.shortMoney(95000), '950');
+      expect(Formatters.shortMoney(150000), '1.5k');
+      expect(Formatters.shortMoney(25000000), '2.5L');
     });
   });
 
@@ -56,8 +63,21 @@ void main() {
     });
   });
 
-  test('getCategoryInfo falls back for unknown categories', () {
-    expect(Formatters.getCategoryInfo('food & drinks')['icon'], isNotNull);
-    expect(Formatters.getCategoryInfo('no-such-category')['icon'], isNotNull);
+  group('AppCategories', () {
+    test('all 25 engine categories are registered', () {
+      expect(AppCategories.debit.length + AppCategories.credit.length, 25);
+      expect(AppCategories.of('Food & Drinks').name, 'Food & Drinks');
+      expect(AppCategories.of('Salary', isDebit: false).countsAsIncome, isTrue);
+    });
+    test('unknown names fall back to Other', () {
+      expect(AppCategories.of('no-such-category'), AppCategories.unknown);
+      expect(AppCategories.of(null), AppCategories.unknown);
+    });
+  });
+
+  test('bank brands resolve engine names and aliases', () {
+    expect(BankBrands.of('HDFC Bank'), isNotNull);
+    expect(BankBrands.of('Kotak Bank'), isNotNull); // alias
+    expect(BankBrands.of('Some New Bank'), isNull);
   });
 }

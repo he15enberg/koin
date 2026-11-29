@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:koin/common/widgets/images/onboarding_image.dart';
-import 'package:koin/data/local/repositories/settings_repository.dart';
 import 'package:koin/features/onboarding/controllers/sms_processing_controller.dart';
 import 'package:koin/navigation_menu.dart';
 import 'package:koin/utils/constants/colors.dart';
@@ -87,10 +86,7 @@ class SmsDataScreen extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {
-              controller.processSmsMessages();
-              controller.completeProcessingAndStartListener();
-            },
+            onPressed: controller.processSmsMessages,
             child: const Text('Extract Transactions'),
           ),
         ),
@@ -165,7 +161,7 @@ class SmsDataScreen extends StatelessWidget {
     return Column(
       children: [
         Text(
-          'Found ${controller.transactions.length} transactions',
+          'Found ${controller.transactionsFound.value} transactions',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 8),
@@ -181,11 +177,7 @@ class SmsDataScreen extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            // In _buildSuccessSection, change the button onPressed to:
-            onPressed: () {
-              SettingsRepository.instance.setSmsProcessingCompleted();
-              Get.to(() => const NavigationMenu());
-            },
+            onPressed: () => Get.offAll(() => const NavigationMenu()),
             child: const Text('Proceed'),
           ),
         ),
