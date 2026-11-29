@@ -134,3 +134,12 @@ def test_generic_banks(body, sender, amount, ttype, acct, cp, ref, bal):
         assert t.reference == ref
     if bal:
         assert t.balance == Decimal(bal)
+
+
+def test_iob_sb_debited_from_with_bracket_name():
+    # IOB also writes "Debited from SB-"; the bracketed narration is the payee (synthetic data)
+    t = P("Rs.6000.00 Debited from SB-xxx1234 AcBal:2224.40 CLRBal: 2224.40 [S TESTNAME ] SAMPLE NAGAR on 23-11-2026 13:18:24.IOB.", "VM-IOBCHN-T").transaction
+    assert t.template == "IOB_SB_DRCR"
+    assert t.type.value == "EXPENSE" and t.account_last4 == "1234"
+    assert t.payee == "S Testname" and t.payee_type == "person"
+    assert str(t.balance) == "2224.40"

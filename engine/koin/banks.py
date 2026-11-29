@@ -124,7 +124,7 @@ HDFC = Bank("HDFC Bank", ("HDFCBK", "HDFCBN", "HDFC"), [
 ])
 
 IOB = Bank("Indian Overseas Bank", ("IOBCHN", "IOBBNK", "IOBANK", "IOB"), [
-    Template("IOB_SB_DRCR", r"Rs\. ?" + A + r" (?P<dir>Debited|Credited) to SB-x*(?P<acct>\d+) AcBal: ?" + BAL + r" CLRBal: ?(?P<clr>-?[\d,.]+) (?P<narr>.*?) ?on (?P<date>\d{2}-\d{2}-\d{4}) (?P<time>\d{2}:\d{2}:\d{2})\.IOB\b.*",
+    Template("IOB_SB_DRCR", r"Rs\. ?" + A + r" (?P<dir>Debited|Credited) (?:to|from) SB-x*(?P<acct>\d+) AcBal: ?" + BAL + r" CLRBal: ?(?P<clr>-?[\d,.]+) (?P<narr>.*?) ?on (?P<date>\d{2}-\d{2}-\d{4}) (?P<time>\d{2}:\d{2}:\d{2})\.IOB\b.*",
              None, None, post=_iob_sb),
     Template("IOB_PAYEE_DEBIT", r"Your a/c X*(?P<acct>\d+) debited for payee (?P<cp>.+?) for Rs\. ?" + A + r" on (?P<date>\d{4}-\d{2}-\d{2}), ref (?P<ref>\d+)\. ?If not you.*",
              TxnType.EXPENSE, None, post=_iob_payee),
